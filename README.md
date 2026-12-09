@@ -6,7 +6,7 @@ and whips between very different angles; the same engine also runs a free-look s
 Modern (PBR) and ASCII modes, a dozen skies, and an editor for the story. No CDN requests at runtime: three.js, fonts
 and everything else are vendored and served from the same origin.
 
-**Live:** `https://<your-vercel-url>` (the site opens straight on the scroll story)
+**Live:** https://porcelain-unit-story.vercel.app (the site opens straight on the scroll story)
 
 ![The ten beats of the story](docs/images/story_beats.jpg)
 
