@@ -873,7 +873,8 @@ function renderFrame() {
 		renderer.setRenderTarget( null );
 		renderer.render( scene, camera );
 	}
-	silver3.post( FREEZE_T ?? performance.now() / 1000 ); // the silver3 post grade on the finished frame (off unless chosen)
+	// the silver3 post grade on the finished frame (off unless chosen); in PS2 only on the picture, the bars stay black
+	silver3.post( FREEZE_T ?? performance.now() / 1000, ps2.enabled ? ps2.rect : null );
 }
 
 // elbow / arm correctives: Blender drivers (smoothstep of a bone-distance ratio) evaluated on the posed skeleton

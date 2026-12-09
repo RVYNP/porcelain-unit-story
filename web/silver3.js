@@ -370,11 +370,12 @@ export function createSilver3( renderer, { ps2, query = new URLSearchParams() } 
 				gl_FragColor = vec4( c, 1.0 );
 			}` } );
 	const finalU = { tSrc: { value: null }, tBloom: { value: bloomA.texture }, uRes: { value: new THREE.Vector2() }, uSeed: { value: new THREE.Vector2() },
+		uRect: { value: new THREE.Vector4( 0, 0, 1, 1 ) },
 		uBloom: { value: 0 }, uVignette: { value: 0 }, uSoft: { value: 1 }, uGrain: { value: 0 }, uGrainPx: { value: 1 }, uScale: { value: new THREE.Vector3( 1, 1, 1 ) },
 		uContrast: { value: 0 }, uSaturation: { value: 1 }, uLift: { value: 0 }, uGamma: { value: 1 }, uGain: { value: 1 } };
 	const finalMat = new THREE.ShaderMaterial( { vertexShader: QUAD_VS, depthTest: false, depthWrite: false, toneMapped: false, uniforms: finalU,
 		fragmentShader: /* glsl */`
-			uniform sampler2D tSrc, tBloom; uniform vec2 uRes, uSeed;
+			uniform sampler2D tSrc, tBloom; uniform vec2 uRes, uSeed; uniform vec4 uRect;
 			uniform float uBloom, uVignette, uSoft, uGrain, uGrainPx, uContrast, uSaturation, uLift, uGamma, uGain;
 			uniform vec3 uScale;
 			varying vec2 vUv;
@@ -388,6 +389,8 @@ export function createSilver3( renderer, { ps2, query = new URLSearchParams() } 
 				return mix( mix( pHash( i ), pHash( i + vec2( 1.0, 0.0 ) ), f.x ), mix( pHash( i + vec2( 0.0, 1.0 ) ), pHash( i + 1.0 ), f.x ), f.y );
 			}
 			void main() {
+				vec2 q = ( vUv - uRect.xy ) / uRect.zw; // outside the picture (ps2.js's black bars, same test): stay pure black
+				if ( any( lessThan( q, vec2( 0.0 ) ) ) || any( greaterThan( q, vec2( 1.0 ) ) ) ) { gl_FragColor = vec4( 0.0, 0.0, 0.0, 1.0 ); return; }
 				vec2 c = vUv - 0.5, ac = c * vec2( uRes.x / uRes.y, 1.0 );
 				vec3 col = texture2D( tSrc, vUv ).rgb + texture2D( tBloom, vUv ).rgb * uBloom;
 				col = pToLinear( max( col, 0.0 ) ) * uScale; // exposure x white balance
@@ -404,9 +407,10 @@ export function createSilver3( renderer, { ps2, query = new URLSearchParams() } 
 				}
 				gl_FragColor = vec4( clamp( col, 0.0, 1.0 ), 1.0 );
 			}` } );
-	const _size = new THREE.Vector2();
-	// after the frame is on the canvas: grade it in place. t = loop time (grain seed: same t, same grain)
-	api.post = ( t ) => {
+	const _size = new THREE.Vector2(), _full = new THREE.Vector4( 0, 0, 1, 1 );
+	// after the frame is on the canvas: grade it in place. t = loop time (grain seed: same t, same grain); rect = the
+	// picture's uv rect when the canvas has black bars around it (PS2 4:3): grain / bloom / vignette never touch the bars
+	api.post = ( t, rect = null ) => {
 		if ( ! P.post ) return;
 		renderer.getDrawingBufferSize( _size );
 		const w = _size.x, h = _size.y;
@@ -442,6 +446,7 @@ export function createSilver3( renderer, { ps2, query = new URLSearchParams() } 
 		const n = Math.round( t * 240 );
 		finalU.tSrc.value = frameTex;
 		finalU.uRes.value.set( w, h );
+		finalU.uRect.value.copy( rect ?? _full );
 		finalU.uSeed.value.set( ( ( n * 61 ) % 1009 ) + 0.37, ( ( n * 113 ) % 1013 ) + 0.71 );
 		finalU.uBloom.value = bloom ? P.bloomStrength : 0;
 		finalU.uVignette.value = P.vignette;

@@ -423,6 +423,7 @@ export function createPS2( renderer ) {
 
 	const api = {
 		P, G, enabled: false, faceRT, lowRT, field: 0,
+		rect: presentMat.uniforms.uRect.value, // the picture on the canvas (uv x, y, w, h; the rest is black bars), set each render
 		// make PS2 twins for every mesh under root (idempotent): material + planar shadow clone
 		prepare( root, roleOf = () => null ) {
 			const meshes = [];
