@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Porcelain Unit × SEALER R8 · a scroll story</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Porcelain Unit v18 and SEALER R8 floating beside a giant jelly: a scroll story in real-time three.js.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./explainer.css">
+<style>
+	:root { --fx: 0px; --fy: 0px; --fw: 100vw; --fh: 100vh; --mono: var(--pu-mono);
+		--hud-type: #ffffff; --hud-alt: #ffffff; --line: 2px; --m: 24px; --scan: 0.3;
+		--hud-display: var(--pu-display); --hud-mono: var(--mono); --hud-weight: 400; --trd: -0.09em; --trm: -0.08em;
+		--fs-title: 30px; --fs-label: 24px; --fs-cap: 16px; --fs-end: 18px; }
+	html { background: #000; scroll-behavior: auto; }
+	body { margin: 0; color: #e8f0ff; font: 12px/1.4 var(--mono); }
+	/* the three.js canvas (main.js appends it): fixed behind the scroll track, never takes input (no orbit, no wheel capture) */
+	body > canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: block; }
+	.lil-gui.lil-root:not(.story-editor) { display: none !important; } /* main.js's controls: the story drives everything */
+	/* story.html?edit: the editor panel (story_editor.js), main.js's PS2 menu look; sits between Theatre's outline and properties panels */
+	.lil-gui.lil-root.story-editor { position: fixed; top: 8px; left: 50%; right: auto; transform: translateX( -50% ); z-index: 50; width: 330px; max-height: 56vh; overflow: auto;
+		--font-family: var(--pu-mono); --font-size: 11px; --input-font-size: 11px;
+		--background-color: rgba( 8, 14, 44, 0.9 ); --title-background-color: #1d2f86; --title-text-color: #e8f0ff;
+		--text-color: #c9d8ff; --widget-color: #24357a; --hover-color: #33479b; --focus-color: #4660c9;
+		--number-color: #ffd36b; --string-color: #8ff0b0; --widget-border-radius: 0; --folder-indent: 10px;
+		text-transform: uppercase; letter-spacing: 0.04em; text-shadow: 1px 1px 0 #000;
+		border: 2px solid #8aa2ff; box-shadow: 0 0 0 2px #0a1030, 4px 4px 0 rgba( 0, 0, 0, 0.6 ); }
+	#track { position: relative; z-index: 1; }
+	/* HUD in the creative's own language (story_scene.json "hud": colours per beat, sizes, scanlines; tracking from
+	   typeDefaults): flat type on solid plates, square corners, no borders. story.js sets the variables per beat and on
+	   resize: --line is one PS2 line (frame height / 448), sizes are fractions of min( frame width, frame height ) */
+	#frame { position: fixed; left: var(--fx); top: var(--fy); width: var(--fw); height: var(--fh); z-index: 3; pointer-events: none; text-transform: uppercase;
+		font-family: var(--hud-mono); font-weight: var(--hud-weight); color: var(--hud-type); }
+	/* the HUD type: white straight on the frame (no plates); every other PS2 line slightly darker inside the glyphs and
+	   colours snapped (no anti-aliased in-between tones, the SVG filter in the body) so it sits in the dithered frame */
+	.box { position: relative; filter: url( #hud-hard ) drop-shadow( 1px 1px 0 rgba( 0, 0, 0, 0.6 ) ); --ink: var(--hud-type); } /* a 1 px dark edge: it reads on the white rows of beats 4 and 5 */
+	.box, #cap b, #cap-t { color: transparent; -webkit-background-clip: text; background-clip: text; background-attachment: fixed; background-position: 0 var(--fy);
+		background-image: repeating-linear-gradient( to bottom, var(--ink) 0 var(--line), color-mix( in srgb, var(--ink), #000 calc( var(--scan) * 100% ) ) var(--line) calc( 2 * var(--line) ) ); }
+	#hud { position: absolute; left: var(--m); right: var(--m); top: var(--m); display: flex; justify-content: space-between; align-items: flex-start; }
+	#hud span { font: var(--fs-title)/1 var(--hud-display); letter-spacing: var(--trd); }
+	#cap { position: absolute; left: var(--m); bottom: calc( var(--m) + 4 * var(--line) ); max-width: min( 31em, calc( 100% - 2 * var(--m) ) ); font-size: var(--fs-cap); line-height: 1.15; letter-spacing: var(--trm); transition: opacity .25s; }
+	#cap b { display: block; font: var(--fs-label)/1 var(--hud-display); letter-spacing: var(--trd); margin-bottom: 0.25em; }
+	#cap-t { --ink: var(--hud-alt); }
+	#bar { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); height: calc( 2 * var(--line) ); filter: url( #hud-hard ); }
+	#bar i { display: block; height: 100%; width: 0; background: var(--hud-type); }
+	#hint { position: absolute; left: 50%; bottom: calc( var(--m) + 4 * var(--line) ); transform: translateX( -50% ); font: var(--fs-label)/1 var(--hud-display); letter-spacing: var(--trd); }
+	#hint.blink { animation: blink 1.1s steps( 1 ) infinite; }
+	@keyframes blink { 50% { visibility: hidden; } }
+	#end { position: absolute; right: var(--m); bottom: calc( var(--m) + 4 * var(--line) ); text-align: left; font-size: var(--fs-end); line-height: 1.15; letter-spacing: var(--trm); }
+	.off { opacity: 0; visibility: hidden; }
+	#loading { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: #000; text-transform: uppercase; color: #00ff00; }
+	#loading .box { min-width: 260px; text-align: left; }
+	#loading b { display: block; font: 32px/1 var(--pu-display); letter-spacing: -0.09em; margin-bottom: 6px; }
+	#status { font-size: 12px; letter-spacing: -0.08em; color: #ffffff; min-height: 1.4em; }
+	#credit { position: fixed; right: 12px; bottom: 10px; z-index: 4; font-size: 11px; color: #e8e8f0; opacity: .85; text-shadow: 0 0 3px #000, 1px 1px 0 #000; pointer-events: none; }
+	#credit:empty { display: none; }
+	.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect( 0 0 0 0 ); white-space: nowrap; border: 0; }
+	@media ( prefers-reduced-motion: reduce ) { #hint.blink { animation: none; } #cap { transition: none; } }
+	/* ?film=1 (story.js): the story as a film, no scroll furniture; ?hud=0: no HUD at all */
+	.film #hint, .film #bar { display: none; }
+	html.film { scrollbar-width: none; }
+	html.film::-webkit-scrollbar { display: none; }
+	.no-hud #frame { display: none; }
+</style>
+<script type="importmap">
+{
+	"imports": {
+		"three": "./vendor/three/three.module.js",
+		"three/addons/": "./vendor/three/addons/",
+		"lil-gui": "./vendor/lil-gui/lil-gui.esm.js"
+	}
+}
+</script>
+</head>
+<body>
+<div id="loading" role="status" aria-live="polite"><div class="box"><b id="loading-title">NOW LOADING</b><div id="status">loading…</div></div></div>
+<div id="credit"></div>
+<!-- HUD colour snapping: every channel to 0 or 1, so the type has no anti-aliased in-between tones (the palette is
+     green / black / white, which it keeps exactly) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hud-hard" color-interpolation-filters="sRGB"><feComponentTransfer>
+	<feFuncR type="discrete" tableValues="0 1"/><feFuncG type="discrete" tableValues="0 1"/><feFuncB type="discrete" tableValues="0 1"/><feFuncA type="discrete" tableValues="0 1"/>
+</feComponentTransfer></filter></svg>
+<div id="frame" aria-hidden="true">
+	<div id="hud"><span class="box" id="hud-title"></span><span class="box" id="hud-beat">01/10</span></div>
+	<div id="hint" class="box blink"></div>
+	<div id="cap" class="box"><b id="cap-k"></b><span id="cap-t"></span></div>
+	<div id="end" class="box off"></div>
+	<div id="bar"><i></i></div>
+</div>
+<main id="sr" class="sr"></main>
+<div id="track"></div>
+<noscript><p style="color:#fff;padding:2em">This story is a real-time 3D scene and needs JavaScript and WebGL 2.</p></noscript>
+<script type="module" src="./story.js"></script>
+<!-- the explainer panel (? button) only in the editor: in the story its words are in the scene as paragraph type -->
+<script type="module">if ( new URLSearchParams( location.search ).has( 'edit' ) ) import( './explainer.js' );</script>
+</body>
+</html>

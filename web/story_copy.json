@@ -1,0 +1,54 @@
+{
+	"_readme": "All on-screen text of story.html. Edit freely and reload; no code changes needed. 'lines' are the big in-scene type (any characters; keep them short, they are drawn huge); text layers in story_scene.json point at a line by its key. A line can also be a list of lines (sealerTexture: beat 5's small rows take them in turn, each row starting at a different one; add as many as you like). 'led' strings scroll on SEALER's 20x6 LED face and can only use S E A L R H I O K 8 < 3 - and spaces (anything else shows as a blank). 'beats' are keyed by the beat ids of story_scene.json: 'label' and 'caption' show in the small monospace caption box; the lens is filled in from the camera.",
+	"title": "PORCELAIN UNIT × SEALER R8",
+	"subtitle": "A scroll story",
+	"scrollHint": "SCROLL ▼",
+	"loading": "NOW LOADING",
+	"lines": {
+		"porcelain": "PORCELAIN UNIT",
+		"sealer": "SEALER R8",
+		"floats": "SHE FLOATS",
+		"jelly": "DON'T TOUCH THE JELLY",
+		"signal": "SIGNAL LOST",
+		"emoticon": ":3",
+		"still": "ARE YOU STILL THERE",
+		"ring": "SEALER R8 <3 · PORCELAIN UNIT · ",
+		"ribbon": "DON'T TOUCH THE JELLY · ",
+		"teleRow": "SHE FLOATS · ",
+		"reflection": "♥",
+		"field": "ARE YOU STILL THERE · SIGNAL LOST · <3 · ",
+		"endSub": "bye now",
+		"tagPair": "PORCELAIN UNIT ♥ SEALER R8",
+		"sealerTexture": [
+			"SEALER R8 · UNIT 0008 · STILL HERE",
+			"TWENTY BY SIX · ONE HUNDRED AND TWENTY RED LIGHTS · ALL FOR YOU",
+			"SMOKED VISOR · EIGHTEEN PERCENT GETS THROUGH · YOU SEE WHAT IT SHOWS YOU",
+			"FLOATING · NOT FALLING · NOT YET",
+			"STANDBY :3 STANDBY :3 STANDBY",
+			"HAND TO THE VISOR · SHADING EYES IT DOES NOT HAVE",
+			"DON'T TOUCH THE JELLY · IT TOUCHED THE JELLY",
+			"45 BONES · 1,589 PARTS · ONE BLINK",
+			"HELLO · HELLO · ARE YOU STILL THERE",
+			"SIGNAL WEAK · FACE STILL ON"
+		]
+	},
+	"led": {
+		"marquee": "HELLO <3",
+		"end": "SEALER R8 <3"
+	},
+	"beats": {
+		"wide": { "label": "EXTREME WIDE", "caption": "Two of them, very small, under a bell thirty metres wide." },
+		"worm": { "label": "WORM'S-EYE", "caption": "From underneath: a hundred and sixty metres of tentacle." },
+		"god": { "label": "GOD VIEW", "caption": "From straight above they are two dots on green." },
+		"tele": { "label": "TELEPHOTO", "caption": "At two hundred millimetres the jelly goes flat behind her." },
+		"dutch": { "label": "DUTCH ANGLE", "caption": "SEALER R8 has something to say." },
+		"shoulder": { "label": "OVER THE SHOULDER", "caption": "It keeps an eye on her." },
+		"macro": { "label": "MACRO", "caption": "The jelly, in smoke-brown glass." },
+		"whip": { "label": "WHIP", "caption": "Round the rim, fast." },
+		"pull": { "label": "PULL-OUT", "caption": "Back out. All the way." },
+		"end": { "label": "END", "caption": "Porcelain Unit v18 and SEALER R8, floating." }
+	},
+	"endCard": {
+		"lines": [ "PORCELAIN UNIT V18 × SEALER R8", "REAL-TIME, IN YOUR BROWSER (THREE.JS)" ]
+	}
+}

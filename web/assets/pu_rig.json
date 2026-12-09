@@ -1,0 +1,146 @@
+{
+ "drivers": [
+  {
+   "key": "RIG_L_arm_up",
+   "c": 1.1601,
+   "w": 1.0401,
+   "d": [
+    "L_Forearm",
+    "RIG_L_arm_up_tgt"
+   ],
+   "u": [
+    "L_Upperarm",
+    "L_Forearm"
+   ],
+   "expr": "s = clamp((c - |d0-d1| / |u0-u1|) / w, 0, 1); value = s*s*(3-2s), positions = bone heads in world space"
+  },
+  {
+   "key": "RIG_R_arm_up",
+   "c": 1.1601,
+   "w": 1.0401,
+   "d": [
+    "R_Forearm",
+    "RIG_R_arm_up_tgt"
+   ],
+   "u": [
+    "R_Upperarm",
+    "R_Forearm"
+   ],
+   "expr": "s = clamp((c - |d0-d1| / |u0-u1|) / w, 0, 1); value = s*s*(3-2s), positions = bone heads in world space"
+  },
+  {
+   "key": "RIG_L_arm_side",
+   "c": 0.6753,
+   "w": 0.5553,
+   "d": [
+    "L_Forearm",
+    "RIG_L_arm_side_tgt"
+   ],
+   "u": [
+    "L_Upperarm",
+    "L_Forearm"
+   ],
+   "expr": "s = clamp((c - |d0-d1| / |u0-u1|) / w, 0, 1); value = s*s*(3-2s), positions = bone heads in world space"
+  },
+  {
+   "key": "RIG_R_arm_side",
+   "c": 0.6753,
+   "w": 0.5553,
+   "d": [
+    "R_Forearm",
+    "RIG_R_arm_side_tgt"
+   ],
+   "u": [
+    "R_Upperarm",
+    "R_Forearm"
+   ],
+   "expr": "s = clamp((c - |d0-d1| / |u0-u1|) / w, 0, 1); value = s*s*(3-2s), positions = bone heads in world space"
+  },
+  {
+   "key": "RIG_L_arm_fwd",
+   "c": 1.0095,
+   "w": 0.8895,
+   "d": [
+    "L_Forearm",
+    "RIG_L_arm_fwd_tgt"
+   ],
+   "u": [
+    "L_Upperarm",
+    "L_Forearm"
+   ],
+   "expr": "s = clamp((c - |d0-d1| / |u0-u1|) / w, 0, 1); value = s*s*(3-2s), positions = bone heads in world space"
+  },
+  {
+   "key": "RIG_R_arm_fwd",
+   "c": 1.0095,
+   "w": 0.8895,
+   "d": [
+    "R_Forearm",
+    "RIG_R_arm_fwd_tgt"
+   ],
+   "u": [
+    "R_Upperarm",
+    "R_Forearm"
+   ],
+   "expr": "s = clamp((c - |d0-d1| / |u0-u1|) / w, 0, 1); value = s*s*(3-2s), positions = bone heads in world space"
+  },
+  {
+   "key": "RIG_L_elbow_bend",
+   "c": 1.6702,
+   "w": 0.5475,
+   "d": [
+    "L_Upperarm",
+    "L_Hand"
+   ],
+   "u": [
+    "L_Upperarm",
+    "L_Forearm"
+   ],
+   "expr": "s = clamp((c - |d0-d1| / |u0-u1|) / w, 0, 1); value = s*s*(3-2s), positions = bone heads in world space"
+  },
+  {
+   "key": "RIG_R_elbow_bend",
+   "c": 1.6712,
+   "w": 0.501,
+   "d": [
+    "R_Upperarm",
+    "R_Hand"
+   ],
+   "u": [
+    "R_Upperarm",
+    "R_Forearm"
+   ],
+   "expr": "s = clamp((c - |d0-d1| / |u0-u1|) / w, 0, 1); value = s*s*(3-2s), positions = bone heads in world space"
+  }
+ ],
+ "face_eyes": {
+  "0": "open",
+  "1": "half",
+  "2": "closed",
+  "3": "wink, her left eye closed (FaceProj u > 0.5)",
+  "4": "wink, her right eye closed"
+ },
+ "face_mouth": {
+  "0": "closed",
+  "1": "A",
+  "2": "O"
+ },
+ "face_mix": "base = bodyBase(uv0); c = mix(base, face_base.rgb, face_base.a); c = mix(c, eyes_half, a*is_half); c = mix(c, eyes_closed, a*closed_sel); c = mix(c, mouth_a, a*is_A); c = mix(c, mouth_o, a*is_O); textures sampled at FaceProj (uv1), CLIP outside [0,1]",
+ "scale_to_scene": 1.857,
+ "faces": "+X (Blender) = +X (three.js)",
+ "lens": {
+  "base": [
+   0.22089999914169312,
+   0.17671999335289001,
+   0.1325400024652481,
+   1.0
+  ],
+  "thin_film_nm": 260.0,
+  "thin_film_ior": 1.3799999952316284,
+  "ior": 1.5199999809265137,
+  "roughness": 0.014999999664723873,
+  "tint_prop": null
+ },
+ "uv0": "tripo_01a24c53_b873_76b3_af76_cd186b8103ec_NewUVMap",
+ "uv1": "FaceProj"
+}

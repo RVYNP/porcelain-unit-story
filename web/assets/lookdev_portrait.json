@@ -1,0 +1,375 @@
+{
+ "frame": 15,
+ "res": [
+  1080,
+  1350,
+  100
+ ],
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast",
+  0.0,
+  1.0
+ ],
+ "engine": "CYCLES",
+ "film_transparent": false,
+ "camera": {
+  "name": "cam",
+  "matrix": [
+   [
+    -0.4472135305404663,
+    -0.014309074729681015,
+    0.8943127393722534,
+    1.116765022277832
+   ],
+   [
+    0.8944272398948669,
+    -0.007154454011470079,
+    0.44715628027915955,
+    0.534787118434906
+   ],
+   [
+    -7.329607143446992e-08,
+    0.9998720288276672,
+    0.0159979946911335,
+    0.8133514523506165
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "lens": 105.0,
+  "sensor": [
+   36.0,
+   24.0,
+   "AUTO"
+  ],
+  "type": "PERSP",
+  "dof": false,
+  "fstop": 2.799999952316284,
+  "focus": 10.0,
+  "shift": [
+   0.0,
+   0.0
+  ]
+ },
+ "objects": [
+  {
+   "name": "cyc",
+   "dims": [
+    4.517086029052734,
+    8.030375480651855,
+    3.513289213180542
+   ],
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mats": [
+    "ground"
+   ],
+   "visible_camera": true,
+   "hide_render": false
+  },
+  {
+   "name": "ground",
+   "dims": [
+    29.9853515625,
+    29.9853515625,
+    0.0
+   ],
+   "loc": [
+    0.0,
+    1.4901161193847656e-08,
+    1.696685281160626e-08
+   ],
+   "mats": [
+    "ground"
+   ],
+   "visible_camera": true,
+   "hide_render": true
+  }
+ ],
+ "lights": [
+  {
+   "name": "rim_mint",
+   "type": "AREA",
+   "energy": 220.0,
+   "color": [
+    0.6600000262260437,
+    0.8999999761581421,
+    0.7799999713897705
+   ],
+   "matrix": [
+    [
+     0.6726727485656738,
+     0.12271122634410858,
+     -0.7296939492225647,
+     -1.130964756011963
+    ],
+    [
+     -0.7399401068687439,
+     0.11155562102794647,
+     -0.6633581519126892,
+     -1.0342973470687866
+    ],
+    [
+     -2.843639634875217e-08,
+     0.9861527681350708,
+     0.16583938896656036,
+     0.9034173488616943
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "size": 0.4015187621116638,
+   "size_y": 0.25,
+   "shape": "SQUARE",
+   "spread": 3.1415927410125732,
+   "spot": null,
+   "angle": null,
+   "radius": 0.0,
+   "visible_camera": false
+  },
+  {
+   "name": "key",
+   "type": "AREA",
+   "energy": 35.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix": [
+    [
+     -0.29408594965934753,
+     -0.3583013713359833,
+     0.8860776424407959,
+     1.27814781665802
+    ],
+    [
+     0.955778956413269,
+     -0.11024680733680725,
+     0.27263930439949036,
+     0.3710183799266815
+    ],
+    [
+     1.9312392396386713e-07,
+     0.9270737767219543,
+     0.37487897276878357,
+     1.2045564651489258
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "size": 0.501898467540741,
+   "size_y": 0.25,
+   "shape": "SQUARE",
+   "spread": 3.1415927410125732,
+   "spot": null,
+   "angle": null,
+   "radius": 0.0,
+   "visible_camera": false
+  },
+  {
+   "name": "rim",
+   "type": "AREA",
+   "energy": 320.0,
+   "color": [
+    0.3199999928474426,
+    0.25,
+    0.7599999904632568
+   ],
+   "matrix": [
+    [
+     -0.6726728081703186,
+     0.16957177221775055,
+     -0.7202476859092712,
+     -1.130964756011963
+    ],
+    [
+     -0.7399400472640991,
+     -0.1541561484336853,
+     0.6547706127166748,
+     0.9732965230941772
+    ],
+    [
+     1.455144449380441e-08,
+     0.9733865261077881,
+     0.22916960716247559,
+     1.0037970542907715
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "size": 0.499755859375,
+   "size_y": 0.25,
+   "shape": "SQUARE",
+   "spread": 3.1415927410125732,
+   "spot": null,
+   "angle": null,
+   "radius": 0.0,
+   "visible_camera": false
+  }
+ ],
+ "world": [
+  [
+   "ShaderNodeBackground",
+   "Background",
+   null,
+   {
+    "Strength": 0.05000000074505806,
+    "Weight": 0.0
+   }
+  ],
+  [
+   "ShaderNodeOutputWorld",
+   "World Output",
+   null,
+   {}
+  ],
+  [
+   "ShaderNodeTexEnvironment",
+   "Environment Texture",
+   "studio_small_08_2k.hdr",
+   {
+    "Vector": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  [
+   "ShaderNodeBackground",
+   "Background.001",
+   null,
+   {
+    "Color": [
+     0.009999999776482582,
+     0.009999999776482582,
+     0.012000000104308128,
+     1.0
+    ],
+    "Strength": 1.0,
+    "Weight": 0.0
+   }
+  ],
+  [
+   "ShaderNodeLightPath",
+   "Light Path",
+   null,
+   {}
+  ],
+  [
+   "ShaderNodeMixShader",
+   "Mix Shader",
+   null,
+   {}
+  ],
+  [
+   "ShaderNodeBackground",
+   "Background.002",
+   null,
+   {
+    "Strength": 0.800000011920929,
+    "Weight": 0.0
+   }
+  ],
+  [
+   "ShaderNodeLightPath",
+   "Light Path.001",
+   null,
+   {}
+  ],
+  [
+   "ShaderNodeMixShader",
+   "Mix Shader.001",
+   null,
+   {}
+  ]
+ ],
+ "armature": {
+  "name": "Armature",
+  "matrix": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    4.371138828673793e-08,
+    0.0
+   ],
+   [
+    0.0,
+    -4.371138828673793e-08,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "action": "Armature|walk.001",
+  "props": {
+   "face_eyes": 0,
+   "face_mouth": 0
+  }
+ },
+ "world_links": [
+  "Environment Texture.Color->Background.Color",
+  "Light Path.Is Camera Ray->Mix Shader.Factor",
+  "Background.001.Background->Mix Shader.Shader",
+  "Mix Shader.Shader->World Output.Surface",
+  "Environment Texture.Color->Background.002.Color",
+  "Light Path.001.Is Glossy Ray->Mix Shader.001.Factor",
+  "Background.Background->Mix Shader.001.Shader",
+  "Background.002.Background->Mix Shader.001.Shader",
+  "Mix Shader.001.Shader->Mix Shader.Shader"
+ ],
+ "floor_mats": {
+  "ground": {
+   "Base Color": [
+    0.009999999776482582,
+    0.009999999776482582,
+    0.012000000104308128,
+    1.0
+   ],
+   "Roughness": 0.3499999940395355,
+   "Metallic": 0.0,
+   "Coat Weight": 0.0
+  }
+ },
+ "env_glossy": 0.800000011920929,
+ "env_diffuse": 0.05000000074505806,
+ "background": [
+  0.009999999776482582,
+  0.009999999776482582,
+  0.012000000104308128
+ ],
+ "source_blend": "lacquer_portrait.blend",
+ "source_render": "v18_portrait.png"
+}

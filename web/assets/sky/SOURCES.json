@@ -1,0 +1,43 @@
+{
+  "what": "Image sources for the sky presets (web/skies.js). Every other preset is procedural GLSL in skies.js (deterministic seeds, nothing downloaded).",
+  "date": "2026-12-08",
+  "files": [
+    {
+      "file": "satara_night_sky_2k.hdr",
+      "preset": "satara-night",
+      "bytes": 2353914,
+      "sha256": "f2df1be2c75f445925d2f21412d98e60197362df22a8cf4c757cc1e4f4c4f259",
+      "size": [2048, 340],
+      "source": "Poly Haven, Satara Night (No Lamps) by Greg Zaal, https://polyhaven.com/a/satara_night_no_lamps",
+      "license": "CC0 1.0 (public domain dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "license_checked": "2026-12-08: polyhaven.com/license states all assets are CC0; api.polyhaven.com/info/satara_night_no_lamps lists author Greg Zaal",
+      "credit_required": false,
+      "from": "satara_night_no_lamps_2k.hdr (Poly Haven download, read only)",
+      "from_sha256_before": "627b273777d1773a2a030630b02f28ad50990668f2d2e2f4d216891115a4ec50",
+      "from_sha256_after": "627b273777d1773a2a030630b02f28ad50990668f2d2e2f4d216891115a4ec50",
+      "derived": "rows 0-339 of 1024 (elevation 90 -> 30.2 degrees: the sky above the treeline), pixels unchanged, re-encoded RGBE (round trip max error 0). Made by scripts/sky_satara_crop.py"
+    },
+    {
+      "file": "eso0932a_milky_way_4k.jpg",
+      "preset": "eso-milky-way",
+      "bytes": 2589338,
+      "sha256": "71c455de79fb976593ebdf6ed95d835ce752b949984ac013db4ccb1f78670cdd",
+      "size": [4096, 2048],
+      "source": "ESO, The Milky Way panorama (eso0932a), https://www.eso.org/public/images/eso0932a/",
+      "downloaded": "https://cdn.eso.org/images/large/eso0932a.jpg (6000x3000, 8228817 bytes, sha256 60400c92c54b7c1bd12299c69e83b16e5b6256e7dabacc478c021758ecd28179)",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.eso.org/public/outreach/copyright/",
+      "license_checked": "2026-12-08: the copyright page says ESO website images are CC BY 4.0 unless specifically noted; the eso0932a page carries no exception (its note only says the full 800-megapixel original is not offered and must be requested from Serge Brunier; the 18-megapixel release used here is the one published under ESO's terms)",
+      "credit_required": true,
+      "credit": "ESO/S. Brunier",
+      "credit_shown": "sky_lab.html shows 'Sky: ESO/S. Brunier (CC BY 4.0) · eso.org/public/images/eso0932a' on screen whenever this sky is on (also in ?shot); SKIES_INTEGRATION.md asks the main page to do the same",
+      "modifications": "downscaled 6000x3000 -> 4096x2048 (INTER_AREA), JPEG q90; rotated at runtime so the galactic plane crosses the frame diagonally; brightness scaled (uGain 0.6). No AI used."
+    }
+  ],
+  "considered_not_used": [
+    {"what": "NASA SVS Deep Star Maps", "why": "mixes NASA (public domain) with ESA Gaia DR2 data under its own terms: licence not clear-cut, skipped"},
+    {"what": "the other night HDRIs in the library", "why": "only satara_night_no_lamps_2k is a night sky; the rest (studio, fields, cities at dusk, interiors) have no usable star field"}
+  ],
+  "paid_calls": []
+}

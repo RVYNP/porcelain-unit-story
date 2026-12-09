@@ -1,0 +1,818 @@
+{
+ "tier": "lite",
+ "frames": 96,
+ "fps": 12,
+ "tex_width": 4096,
+ "parts": {
+  "bell": {
+   "kind": "vat",
+   "n": 34050,
+   "vat": "bell",
+   "lo": [
+    -0.13213717937469482,
+    -0.16454268991947174,
+    -0.1573748141527176
+   ],
+   "step": [
+    3.571428571428572e-05,
+    3.571428571428572e-05,
+    3.571428571428572e-05
+   ],
+   "bell_front": {
+    "vid": "bell_front.vid",
+    "index": "bell_front.index",
+    "verts": 34306,
+    "tris": 32512,
+    "attrs": {
+     "uvP": "bell_front.uvP",
+     "bakeUV": "bell_front.bakeUV"
+    }
+   },
+   "bell_back": {
+    "vid": "bell_back.vid",
+    "index": "bell_back.index",
+    "verts": 34306,
+    "tris": 35584,
+    "attrs": {
+     "uvP": "bell_back.uvP",
+     "bakeUV": "bell_back.bakeUV"
+    }
+   },
+   "fan": {
+    "hdr": "bell.fanhdr",
+    "corners": "bell.corners",
+    "max": 256
+   }
+  },
+  "arms": {
+   "kind": "stencil",
+   "n": 82484,
+   "drivers": 41242,
+   "vat": "arms",
+   "lo": [
+    -0.1064879447221756,
+    -0.28688815236091614,
+    -0.5657440423965454
+   ],
+   "step": [
+    3.571428571428572e-05,
+    3.571428571428572e-05,
+    3.571428571428572e-05
+   ],
+   "driver_fan": {
+    "hdr": "armsc.fanhdr",
+    "corners": "armsc.corners",
+    "max": 4
+   },
+   "stencil": {
+    "hdr": "arms.hdr",
+    "terms": "arms.terms",
+    "terms_n": 82484,
+    "max_terms": 1,
+    "exceptions": 0
+   },
+   "fan": {
+    "hdr": "arms.fanhdr",
+    "corners": "arms.corners",
+    "max": 4
+   },
+   "draw": {
+    "vid": "arms.vid",
+    "index": "arms.index",
+    "verts": 89727,
+    "tris": 164952,
+    "attrs": {
+     "uvP": "arms.uvP",
+     "bakeUV": "arms.bakeUV"
+    }
+   }
+  },
+  "tent": {
+   "kind": "tube",
+   "n": 59216,
+   "rings": 7402,
+   "vat": "tent",
+   "lo": [
+    -0.24584144353866577,
+    -0.34396496415138245,
+    -1.4209602958683252
+   ],
+   "step": [
+    3.571428571428572e-05,
+    3.571428571428572e-05,
+    3.571428571428572e-05
+   ],
+   "radius": "tent.radius",
+   "float_recon_max_world_mm": 0.0002149556818397411,
+   "fan": {
+    "hdr": "tent.fanhdr",
+    "corners": "tent.corners",
+    "max": 4
+   },
+   "draw": {
+    "vid": "tent.vid",
+    "index": "tent.index",
+    "verts": 66762,
+    "tris": 118336,
+    "attrs": {
+     "bakeUV": "tent.bakeUV",
+     "ringc": "tent.ringc",
+     "strand": "tent.strand",
+     "arcm": "tent.arcm",
+     "u": "tent.u"
+    }
+   },
+   "oct_max": 1023
+  },
+  "gonads": {
+   "kind": "bind",
+   "n": 49280,
+   "bind": "gonads.bind",
+   "fan": {
+    "hdr": "gonads.fanhdr",
+    "corners": "gonads.corners",
+    "max": 4
+   },
+   "draw": {
+    "vid": "gonads.vid",
+    "index": "gonads.index",
+    "verts": 49280,
+    "tris": 91312,
+    "attrs": {
+     "gh": "gonads.gh",
+     "rest": "gonads.rest"
+    }
+   }
+  },
+  "canals": {
+   "kind": "bind",
+   "n": 11200,
+   "bind": "canals.bind",
+   "fan": {
+    "hdr": "canals.fanhdr",
+    "corners": "canals.corners",
+    "max": 4
+   },
+   "draw": {
+    "vid": "canals.vid",
+    "index": "canals.index",
+    "verts": 11200,
+    "tris": 17792,
+    "attrs": {
+     "cx": "canals.cx"
+    }
+   }
+  },
+  "rhopalia": {
+   "kind": "frame",
+   "n": 1728,
+   "frame": "rhopalia.frame",
+   "fan": {
+    "hdr": "rhopalia.fanhdr",
+    "corners": "rhopalia.corners",
+    "max": 4
+   },
+   "draw": {
+    "vid": "rhopalia.vid",
+    "index": "rhopalia.index",
+    "verts": 1728,
+    "tris": 3264,
+    "attrs": {
+     "rz": "rhopalia.rz"
+    }
+   }
+  },
+  "manu": {
+   "kind": "stencil",
+   "n": 13442,
+   "drivers": 3330,
+   "vat": "manu",
+   "lo": [
+    -0.012200860022498644,
+    -0.024753030063040873,
+    -0.04524357468891666
+   ],
+   "step": [
+    3.571428571428572e-05,
+    3.571428571428572e-05,
+    3.571428571428572e-05
+   ],
+   "stencil": {
+    "hdr": "manu.hdr",
+    "terms": "manu.terms",
+    "terms_n": 177830,
+    "max_terms": 69,
+    "exceptions": 0
+   },
+   "fan": {
+    "hdr": "manu.fanhdr",
+    "corners": "manu.corners",
+    "max": 64
+   },
+   "draw": {
+    "vid": "manu.vid",
+    "index": "manu.index",
+    "verts": 14372,
+    "tris": 26880,
+    "attrs": {
+     "bakeUV": "manu.bakeUV"
+    }
+   }
+  }
+ },
+ "buffers": {
+  "bell_front.vid": {
+   "offset": 0,
+   "bytes": 137224,
+   "dtype": "float32",
+   "shape": [
+    34306
+   ]
+  },
+  "bell_front.index": {
+   "offset": 137232,
+   "bytes": 195072,
+   "dtype": "uint16",
+   "shape": [
+    97536
+   ]
+  },
+  "bell_front.uvP": {
+   "offset": 332304,
+   "bytes": 274448,
+   "dtype": "float32",
+   "shape": [
+    34306,
+    2
+   ]
+  },
+  "bell_front.bakeUV": {
+   "offset": 606752,
+   "bytes": 274448,
+   "dtype": "float32",
+   "shape": [
+    34306,
+    2
+   ]
+  },
+  "bell_back.vid": {
+   "offset": 881200,
+   "bytes": 137224,
+   "dtype": "float32",
+   "shape": [
+    34306
+   ]
+  },
+  "bell_back.index": {
+   "offset": 1018432,
+   "bytes": 213504,
+   "dtype": "uint16",
+   "shape": [
+    106752
+   ]
+  },
+  "bell_back.uvP": {
+   "offset": 1231936,
+   "bytes": 274448,
+   "dtype": "float32",
+   "shape": [
+    34306,
+    2
+   ]
+  },
+  "bell_back.bakeUV": {
+   "offset": 1506384,
+   "bytes": 274448,
+   "dtype": "float32",
+   "shape": [
+    34306,
+    2
+   ]
+  },
+  "vat_bell.parent": {
+   "offset": 1780832,
+   "bytes": 136200,
+   "dtype": "int32",
+   "shape": [
+    34050
+   ]
+  },
+  "vat_bell.order": {
+   "offset": 1917040,
+   "bytes": 136200,
+   "dtype": "int32",
+   "shape": [
+    34050
+   ]
+  },
+  "bell.fanhdr": {
+   "offset": 2053248,
+   "bytes": 136200,
+   "dtype": "uint32",
+   "shape": [
+    34050
+   ]
+  },
+  "bell.corners": {
+   "offset": 2189456,
+   "bytes": 546816,
+   "dtype": "uint16",
+   "shape": [
+    136704,
+    2
+   ]
+  },
+  "arms.vid": {
+   "offset": 2736272,
+   "bytes": 358908,
+   "dtype": "float32",
+   "shape": [
+    89727
+   ]
+  },
+  "arms.index": {
+   "offset": 3095184,
+   "bytes": 1979424,
+   "dtype": "uint32",
+   "shape": [
+    494856
+   ]
+  },
+  "arms.uvP": {
+   "offset": 5074608,
+   "bytes": 717816,
+   "dtype": "float32",
+   "shape": [
+    89727,
+    2
+   ]
+  },
+  "arms.bakeUV": {
+   "offset": 5792432,
+   "bytes": 717816,
+   "dtype": "float32",
+   "shape": [
+    89727,
+    2
+   ]
+  },
+  "vat_arms.parent": {
+   "offset": 6510256,
+   "bytes": 164968,
+   "dtype": "int32",
+   "shape": [
+    41242
+   ]
+  },
+  "vat_arms.order": {
+   "offset": 6675232,
+   "bytes": 164968,
+   "dtype": "int32",
+   "shape": [
+    41242
+   ]
+  },
+  "armsc.fanhdr": {
+   "offset": 6840208,
+   "bytes": 164968,
+   "dtype": "uint32",
+   "shape": [
+    41242
+   ]
+  },
+  "armsc.corners": {
+   "offset": 7005184,
+   "bytes": 620032,
+   "dtype": "uint16",
+   "shape": [
+    155008,
+    2
+   ]
+  },
+  "arms.hdr": {
+   "offset": 7625216,
+   "bytes": 329936,
+   "dtype": "uint32",
+   "shape": [
+    82484
+   ]
+  },
+  "arms.terms": {
+   "offset": 7955152,
+   "bytes": 659872,
+   "dtype": "uint32",
+   "shape": [
+    82484,
+    2
+   ]
+  },
+  "arms.fanhdr": {
+   "offset": 8615024,
+   "bytes": 329936,
+   "dtype": "uint32",
+   "shape": [
+    82484
+   ]
+  },
+  "arms.corners": {
+   "offset": 8944960,
+   "bytes": 2639232,
+   "dtype": "uint32",
+   "shape": [
+    329904,
+    2
+   ]
+  },
+  "tent.radius": {
+   "offset": 11584192,
+   "bytes": 29608,
+   "dtype": "float32",
+   "shape": [
+    7402
+   ]
+  },
+  "tent.fanhdr": {
+   "offset": 11613808,
+   "bytes": 236864,
+   "dtype": "uint32",
+   "shape": [
+    59216
+   ]
+  },
+  "tent.corners": {
+   "offset": 11850672,
+   "bytes": 945920,
+   "dtype": "uint16",
+   "shape": [
+    236480,
+    2
+   ]
+  },
+  "tent.vid": {
+   "offset": 12796592,
+   "bytes": 267048,
+   "dtype": "float32",
+   "shape": [
+    66762
+   ]
+  },
+  "tent.index": {
+   "offset": 13063648,
+   "bytes": 1420032,
+   "dtype": "uint32",
+   "shape": [
+    355008
+   ]
+  },
+  "tent.bakeUV": {
+   "offset": 14483680,
+   "bytes": 534096,
+   "dtype": "float32",
+   "shape": [
+    66762,
+    2
+   ]
+  },
+  "tent.ringc": {
+   "offset": 15017776,
+   "bytes": 534096,
+   "dtype": "float32",
+   "shape": [
+    66762,
+    2
+   ]
+  },
+  "tent.strand": {
+   "offset": 15551872,
+   "bytes": 267048,
+   "dtype": "float32",
+   "shape": [
+    66762
+   ]
+  },
+  "tent.arcm": {
+   "offset": 15818928,
+   "bytes": 267048,
+   "dtype": "float32",
+   "shape": [
+    66762
+   ]
+  },
+  "tent.u": {
+   "offset": 16085984,
+   "bytes": 267048,
+   "dtype": "float32",
+   "shape": [
+    66762
+   ]
+  },
+  "vat_tent.parent": {
+   "offset": 16353040,
+   "bytes": 59216,
+   "dtype": "int32",
+   "shape": [
+    14804
+   ]
+  },
+  "vat_tent.order": {
+   "offset": 16412256,
+   "bytes": 59216,
+   "dtype": "int32",
+   "shape": [
+    14804
+   ]
+  },
+  "gonads.bind": {
+   "offset": 16471472,
+   "bytes": 1576960,
+   "dtype": "uint32",
+   "shape": [
+    98560,
+    4
+   ]
+  },
+  "gonads.fanhdr": {
+   "offset": 18048432,
+   "bytes": 197120,
+   "dtype": "uint32",
+   "shape": [
+    49280
+   ]
+  },
+  "gonads.corners": {
+   "offset": 18245552,
+   "bytes": 730496,
+   "dtype": "uint16",
+   "shape": [
+    182624,
+    2
+   ]
+  },
+  "gonads.vid": {
+   "offset": 18976048,
+   "bytes": 197120,
+   "dtype": "float32",
+   "shape": [
+    49280
+   ]
+  },
+  "gonads.index": {
+   "offset": 19173168,
+   "bytes": 547872,
+   "dtype": "uint16",
+   "shape": [
+    273936
+   ]
+  },
+  "gonads.gh": {
+   "offset": 19721040,
+   "bytes": 197120,
+   "dtype": "float32",
+   "shape": [
+    49280
+   ]
+  },
+  "gonads.rest": {
+   "offset": 19918160,
+   "bytes": 591360,
+   "dtype": "float32",
+   "shape": [
+    49280,
+    3
+   ]
+  },
+  "canals.bind": {
+   "offset": 20509520,
+   "bytes": 358400,
+   "dtype": "uint32",
+   "shape": [
+    22400,
+    4
+   ]
+  },
+  "canals.fanhdr": {
+   "offset": 20867920,
+   "bytes": 44800,
+   "dtype": "uint32",
+   "shape": [
+    11200
+   ]
+  },
+  "canals.corners": {
+   "offset": 20912720,
+   "bytes": 142336,
+   "dtype": "uint16",
+   "shape": [
+    35584,
+    2
+   ]
+  },
+  "canals.vid": {
+   "offset": 21055056,
+   "bytes": 44800,
+   "dtype": "float32",
+   "shape": [
+    11200
+   ]
+  },
+  "canals.index": {
+   "offset": 21099856,
+   "bytes": 106752,
+   "dtype": "uint16",
+   "shape": [
+    53376
+   ]
+  },
+  "canals.cx": {
+   "offset": 21206608,
+   "bytes": 44800,
+   "dtype": "float32",
+   "shape": [
+    11200
+   ]
+  },
+  "rhopalia.frame": {
+   "offset": 21251408,
+   "bytes": 55296,
+   "dtype": "uint32",
+   "shape": [
+    3456,
+    4
+   ]
+  },
+  "rhopalia.fanhdr": {
+   "offset": 21306704,
+   "bytes": 6912,
+   "dtype": "uint32",
+   "shape": [
+    1728
+   ]
+  },
+  "rhopalia.corners": {
+   "offset": 21313616,
+   "bytes": 26112,
+   "dtype": "uint16",
+   "shape": [
+    6528,
+    2
+   ]
+  },
+  "rhopalia.vid": {
+   "offset": 21339728,
+   "bytes": 6912,
+   "dtype": "float32",
+   "shape": [
+    1728
+   ]
+  },
+  "rhopalia.index": {
+   "offset": 21346640,
+   "bytes": 19584,
+   "dtype": "uint16",
+   "shape": [
+    9792
+   ]
+  },
+  "rhopalia.rz": {
+   "offset": 21366224,
+   "bytes": 6912,
+   "dtype": "float32",
+   "shape": [
+    1728
+   ]
+  },
+  "manu.hdr": {
+   "offset": 21373136,
+   "bytes": 53768,
+   "dtype": "uint32",
+   "shape": [
+    13442
+   ]
+  },
+  "manu.terms": {
+   "offset": 21426912,
+   "bytes": 1422640,
+   "dtype": "uint32",
+   "shape": [
+    177830,
+    2
+   ]
+  },
+  "manu.fanhdr": {
+   "offset": 22849552,
+   "bytes": 53768,
+   "dtype": "uint32",
+   "shape": [
+    13442
+   ]
+  },
+  "manu.corners": {
+   "offset": 22903328,
+   "bytes": 215040,
+   "dtype": "uint16",
+   "shape": [
+    53760,
+    2
+   ]
+  },
+  "manu.vid": {
+   "offset": 23118368,
+   "bytes": 57488,
+   "dtype": "float32",
+   "shape": [
+    14372
+   ]
+  },
+  "manu.index": {
+   "offset": 23175856,
+   "bytes": 161280,
+   "dtype": "uint16",
+   "shape": [
+    80640
+   ]
+  },
+  "manu.bakeUV": {
+   "offset": 23337136,
+   "bytes": 114976,
+   "dtype": "float32",
+   "shape": [
+    14372,
+    2
+   ]
+  },
+  "vat_manu.parent": {
+   "offset": 23452112,
+   "bytes": 13320,
+   "dtype": "int32",
+   "shape": [
+    3330
+   ]
+  },
+  "vat_manu.order": {
+   "offset": 23465440,
+   "bytes": 13320,
+   "dtype": "int32",
+   "shape": [
+    3330
+   ]
+  }
+ },
+ "vats": {
+  "bell": {
+   "file": "vat_bell.bin.gz",
+   "texels": 34050,
+   "rows_per_frame": 9,
+   "width": 4096,
+   "height": 864,
+   "codec": "d2tree",
+   "planes": 2,
+   "parent": "vat_bell.parent",
+   "order": "vat_bell.order",
+   "gpu_bytes": 28311552,
+   "file_bytes": 3432045
+  },
+  "arms": {
+   "file": "vat_arms.bin.gz",
+   "texels": 41242,
+   "rows_per_frame": 11,
+   "width": 4096,
+   "height": 1056,
+   "codec": "d2tree",
+   "planes": 2,
+   "parent": "vat_arms.parent",
+   "order": "vat_arms.order",
+   "gpu_bytes": 34603008,
+   "file_bytes": 4794088
+  },
+  "tent": {
+   "file": "vat_tent.bin.gz",
+   "texels": 14804,
+   "rows_per_frame": 4,
+   "width": 4096,
+   "height": 384,
+   "codec": "d2tree",
+   "planes": 3,
+   "parent": "vat_tent.parent",
+   "order": "vat_tent.order",
+   "gpu_bytes": 12582912,
+   "file_bytes": 2504808
+  },
+  "manu": {
+   "file": "vat_manu.bin.gz",
+   "texels": 3330,
+   "rows_per_frame": 1,
+   "width": 4096,
+   "height": 96,
+   "codec": "d2tree",
+   "planes": 2,
+   "parent": "vat_manu.parent",
+   "order": "vat_manu.order",
+   "gpu_bytes": 3145728,
+   "file_bytes": 314909
+  }
+ },
+ "space": "J_StagePivot, Blender Z-up metres (the group rotates it to Y-up); world = x1.4 in the studio",
+ "geom_file": "geom.bin.gz",
+ "geom_bytes": 23478760,
+ "geom_file_bytes": 9186163
+}

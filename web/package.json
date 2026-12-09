@@ -1,0 +1,18 @@
+{
+  "name": "porcelain-unit-sealer-threejs",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Porcelain Unit v18 + SEALER R8 in three.js (vendored, no CDN at runtime)",
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "shoot": "node tools/shoot.mjs"
+  },
+  "devDependencies": {
+    "three": "0.187.0",
+    "lil-gui": "0.21.0",
+    "puppeteer-core": "26.0.0",
+    "@gltf-transform/cli": "4.5.1"
+  }
+}

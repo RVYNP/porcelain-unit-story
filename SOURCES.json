@@ -1,0 +1,41 @@
+{
+  "project": "Porcelain Unit v18 + SEALER R8 in three.js",
+  "note": "Provenance of the assets in web/assets. Public copy: local paths are removed and the .blend sources are not part of this repository (sha256 values let the author match the files).",
+  "sources_read_only": [
+    {"what": "Porcelain Unit v18 clean character", "file": "porcelain_unit_v18_clean.blend",
+     "sha256": "5e9f6536ac8ea67f1c843c3aeecfd260ac380ecefb6595cfdff9659b2c2ce288",
+     "exported_to": "web/assets/porcelain_unit_v18.glb (+ web/assets/pu_rig.json, web/assets/face/*.webp)"},
+    {"what": "SEALER R8 (collection SEALER_candid, rig RIG_SealerWaist, keyed pose frame 1; SEALER_lights excluded)", "file": "dressing_sealer_final_v5_thighs.blend",
+     "sha256": "ad54e3ac00f1b57d42f64c6382a86efdcafb66126839031ee3a7517b7393a22d",
+     "animation": {"read": "rig RIG_SealerWaist + CTRL_SealerWaist keys (poses 1-6), LED material M_LED_Red_BehindVisor and its packed glyph T_LED_Glyph.png",
+       "exported_to": "web/assets/sealer_r8_anim_v2.glb (the scene name in its glTF JSON was replaced by \"Scene\"; geometry, skins, animation and compressed buffers are unchanged); the static web/assets/sealer_r8.glb is the pose-1 export",
+       "note": "pose_cycle = the six keyed poses; float_idle = new keys made from blends of those poses (in memory, never saved into the source)"}},
+    {"what": "v18 lookdev scenes (camera, lights, world, cyclorama for the compare shots)", "file": "lacquer_hero.blend, lacquer_portrait.blend",
+     "sha256": {"lacquer_hero.blend": "302351f527e5385428fa7278e08cae2d140cf366c6615ba8cf3de429db7d42f9", "lacquer_portrait.blend": "460b00d59c99f39ba1474524fb80a360838b0bb2d620c4b3d6d89a1cef1f5742"},
+     "exported_to": "web/assets/lookdev_hero.json, lookdev_portrait.json, lookdev_cyc.glb"},
+    {"what": "jelly v3 stack3 (J_* meshes with their pc2 MeshCache loop, frames 1-192 @ 24 fps; set, J_StageSpot lights and hidden J_ManubriumBind not exported) for the space scene", "file": "STUDIO_LOCKED.blend",
+     "sha256": "02a76de9c8a3ba2e5a72b08fc6918fcdcb28a5da0d25665fe0c0516af4d650fb",
+     "exported_to": "web/assets/jelly_hifi/lite/ (the hi-fi jelly, lite tier). The full tier and the old jelly_v3.glb are not shipped in this repository: ?jelly=full and ?jelly=old fall back to lite."}
+  ],
+  "generated": [
+    {"what": "space sky: stars, nebula, the distant star", "how": "procedural GLSL in web/space.js (hashed star cells + value-noise fbm), rendered at runtime; no images downloaded or used"},
+    {"what": "SEALER LED face expressions other than the source glyph (U cup, happy arc, open, half, closed, X X, heart, dot, scan, marquee 3x5 font, glitch)", "how": "drawn in web/sealer.js as 20 x 6 dot patterns"},
+    {"what": "face layers face_base, eyes_half, eyes_closed, mouth_a, mouth_o (2048^2 RGBA, FaceProj space)", "how": "AI-generated: image edits (Nano Banana Pro via fal) of the character's own concept art, packed in the v18 .blend; web/assets/face/*.webp"}
+  ],
+  "library_assets": [
+    {"what": "HDRI studio_small_08 2K", "source": "Poly Haven, https://polyhaven.com/a/studio_small_08", "license": "CC0",
+     "copied_to": "web/assets/studio_small_08_2k.hdr",
+     "sha256": "4c1098afa7ae75b27790df9a3b8eb0d5e606f573abd0f950890cc9a4119e498e"},
+    {"what": "sky images", "see": "web/assets/sky/SOURCES.json (Poly Haven Satara Night, CC0; ESO Milky Way, CC BY 4.0, credit ESO/S. Brunier)"}
+  ],
+  "software": [
+    {"name": "three.js", "version": "0.187.0", "license": "MIT", "vendored": "web/vendor/three/ (three.module.js, three.core.js, GLTFLoader, HDRLoader, OrbitControls, RectAreaLight libs, BufferGeometryUtils, SkeletonUtils, meshopt_decoder, TransformControls for the editor)"},
+    {"name": "lil-gui", "version": "0.21.0", "license": "MIT", "vendored": "web/vendor/lil-gui/"},
+    {"name": "Theatre.js", "version": "0.7.2", "license": "@theatre/core Apache-2.0; @theatre/studio AGPL-3.0 (editor only, never in the public build)", "vendored": "web/vendor/theatre/"},
+    {"name": "meshoptimizer decoder", "license": "MIT", "vendored": "web/vendor/three/addons/libs/meshopt_decoder.module.js"},
+    {"name": "@gltf-transform/cli", "version": "4.5.1", "license": "MIT", "use": "meshopt compression of the SEALER GLBs (build step only)"},
+    {"name": "puppeteer-core", "version": "26.0.0", "license": "Apache-2.0", "use": "headless Chrome checks (web/tools/shoot*.mjs)"},
+    {"name": "Blender", "version": "5.2.2 LTS", "use": "inspection, Cycles bakes (OptiX), glTF export"},
+    {"name": "fonts", "license": "SIL OFL 1.1", "vendored": "web/vendor/fonts/<face>/ (each with its LICENSE)"}
+  ]
+}

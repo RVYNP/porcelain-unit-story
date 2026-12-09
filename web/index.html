@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Porcelain Unit v18 × SEALER R8 · three.js</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./explainer.css">
+<style>
+	html, body { margin: 0; height: 100%; background: #0d0d10; overflow: hidden; font: 12px/1.4 system-ui, sans-serif; color: #cfcfd6; }
+	canvas { display: block; }
+	#status { position: fixed; left: 14px; bottom: 12px; opacity: .75; pointer-events: none; }
+	body.shot #status, body.shot .lil-gui { display: none; }
+	/* an image sky's licence credit (ESO: CC BY 4.0): shown whenever that sky is on, also in ?shot captures */
+	#credit { position: fixed; right: 12px; bottom: 10px; font-size: 11px; color: #e8e8f0; opacity: .85; text-shadow: 0 0 3px #000, 1px 1px 0 #000; pointer-events: none; }
+	#credit:empty { display: none; }
+	/* PS2 mode: a period menu look for the controls (the self-hosted mono, fonts.css) */
+	body.ps2 .lil-gui {
+		--font-family: var(--pu-mono); --font-size: 11px; --input-font-size: 11px;
+		--background-color: rgba( 8, 14, 44, 0.88 ); --title-background-color: #1d2f86; --title-text-color: #e8f0ff;
+		--text-color: #c9d8ff; --widget-color: #24357a; --hover-color: #33479b; --focus-color: #4660c9;
+		--number-color: #ffd36b; --string-color: #8ff0b0; --widget-border-radius: 0; --folder-indent: 10px;
+		text-transform: uppercase; letter-spacing: 0.04em; text-shadow: 1px 1px 0 #000;
+		border: 2px solid #8aa2ff; box-shadow: 0 0 0 2px #0a1030, 4px 4px 0 rgba( 0, 0, 0, 0.6 );
+	}
+	body.ps2 #status { font: bold 12px var(--pu-mono); color: #e8f0ff; text-transform: uppercase; text-shadow: 1px 1px 0 #000; }
+</style>
+<script type="importmap">
+{
+	"imports": {
+		"three": "./vendor/three/three.module.js",
+		"three/addons/": "./vendor/three/addons/",
+		"lil-gui": "./vendor/lil-gui/lil-gui.esm.js"
+	}
+}
+</script>
+</head>
+<body>
+<div id="status">loading…</div>
+<div id="credit"></div>
+<script type="module" src="./main.js"></script>
+<script type="module" src="./explainer.js"></script>
+</body>
+</html>

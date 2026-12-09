@@ -1,0 +1,27 @@
+# build output (Vercel builds it from web/tools/build_public.mjs)
+dist_public/
+node_modules/
+
+# heavy / private working data that lives next to the source tree, never published
+blend/
+bake/
+scratch/
+_bak/
+checks/
+*.blend
+*.blend1
+*.exr
+*.mp4
+*.mov
+*.fbx
+
+# logs, temp, local state
+*.log
+*.tmp
+.vercel/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

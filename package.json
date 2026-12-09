@@ -1,0 +1,13 @@
+{
+  "name": "porcelain-unit-story",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Porcelain Unit v18 + SEALER R8 in three.js: a scroll story and an interactive scene. Static files, no runtime dependencies.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node web/serve.mjs",
+    "build": "node web/tools/build_public.mjs"
+  }
+}

@@ -1,0 +1,201 @@
+{
+	"_howto": [
+		"Every word of the explainer (the ? button on index.html and story.html) lives in this file. Edit, save, reload the page.",
+		"Paragraphs are plain strings. Inline marks: **bold**, *italic*, `code` (monospace), [[Term]] or [[Term|shown words]] links to a glossary entry (hover or focus points at it on screen), ^[a marginal note] becomes a numbered sidenote.",
+		"Other blocks: {\"h\": \"subhead\"}, {\"list\": [\"…\"]}, {\"steps\": [\"…\"]} (numbered), {\"defs\": [[\"term\", \"meaning\"], …]} (two columns).",
+		"\"order\" sets which section comes first on each page. Glossary \"points\": gui = control-panel labels to flash, el = page elements (CSS selectors), obj = her | sealer | jelly (a marker on the object in the frame)."
+	],
+	"title": "What am I looking at?",
+	"intro": "A plain-language guide to this page: how a live 3D scene gets into a browser tab, what each part of it is, where it came from and how to take it apart yourself.",
+	"ui": {
+		"launch": "What is this?",
+		"launchShort": "?",
+		"launchLabel": "Open the explainer: what this page is and how it works (shortcut: ?)",
+		"dialogLabel": "Explainer",
+		"bar": "Explainer",
+		"close": "Close",
+		"closeLabel": "Close the explainer (Esc)",
+		"justify": "Justified",
+		"ragged": "Ragged",
+		"setLabel": "Text setting",
+		"contents": "Contents",
+		"here": "Start here",
+		"glossary": "Glossary",
+		"credits": "Credits and licences",
+		"notInShot": "not in shot right now",
+		"behindColumn": "behind this column (close it, or drag the view)",
+		"pointHint": "Hover or tab to a dotted term to point at it on screen: the control flashes, or a ring marks the thing in the frame.",
+		"pages": { "main": "Main page", "story": "Scroll story", "editor": "Story editor" }
+	},
+	"order": {
+		"main": [ "looking", "pieces", "origin", "play", "story", "editor" ],
+		"story": [ "story", "looking", "pieces", "origin", "play", "editor" ],
+		"editor": [ "editor", "story", "looking", "pieces", "origin", "play" ]
+	},
+	"sections": {
+		"looking": {
+			"title": "What you're looking at",
+			"lede": "A 3D scene drawn live by your browser. Not a video.",
+			"body": [
+				"Everything on screen is being drawn right now, on your computer, by your graphics card. Nothing here is a recording. Each picture, a [[frame]], is worked out from 3D models, lights and a camera, shown, thrown away and worked out again: 30 to 100 times a second.^[PS2 mode draws 30 frames a second on purpose, like a 2002 console. Modern and ASCII go as fast as your screen refreshes.]",
+				"The drawing is done by [[three.js]], a free JavaScript library. It talks to your graphics card through [[WebGL]], the browser's built-in door to it. Because the picture is computed and not played back, it can react: drag and the camera moves; change a setting and the very next frame shows it.",
+				"On the main page, drag to orbit round the pair, scroll or pinch to zoom, right-drag to slide sideways.^[three.js's OrbitControls: the camera circles a point it keeps looking at.]",
+				"Live has a price. Every frame has to be finished in a few thousandths of a second, so the models are lighter than in the original renders, lighting is approximated and some looks are lost. Section 03 says what.^[One frame takes the graphics card about 2–4 ms at 1600×1000 on an RTX 4070 SUPER: room for 250–500 frames a second.]"
+			]
+		},
+		"pieces": {
+			"title": "The pieces",
+			"lede": "Every three.js picture is built from the same short list.",
+			"body": [
+				{ "h": "Scene" },
+				"The *scene* is the container: a list of everything that exists in this small world. Here that's two characters, a giant jelly, a sky and a handful of lights.",
+				{ "h": "Camera" },
+				"The [[camera]] is the point of view: where it stands, where it looks and which lens it has. A 24 mm lens sees wide; a 200 mm lens magnifies and flattens depth, like a telephoto at a football match.^[The scroll story uses lenses from 18 mm to 200 mm.]",
+				{ "h": "Meshes" },
+				"Each visible thing is a [[mesh]]: a surface made of triangles (its *geometry*) plus a recipe for how it looks (its [[material]]). Three meshes do the acting: [[Porcelain Unit|her]], [[SEALER R8]] and [[Jelly|the jelly]].^[Her: 67,258 triangles. SEALER R8: 776,921, cut down from 4.6 million in its Blender file. The jelly: about a million per layer, rebuilt every frame.]",
+				{ "h": "Materials and shaders" },
+				"A [[material]] says how a surface answers light: wet lacquer, brushed metal, clear glass. Underneath, every material is a [[shader]], a tiny program the graphics card runs twice over: once for every corner of every triangle (*where does it land on screen?*) and then for every pixel the triangle covers (*what colour is it?*). Millions of times a frame, all at once. That is what graphics cards are for.",
+				{ "h": "Lights and the sky" },
+				"The lights are what you'd expect: a distant star as the key light and a pink glow from the jelly that lights the pair. The sky does two jobs. It is the background, and it is an [[environment map]], a 360° picture that shiny surfaces reflect. Her lacquer, her glasses and SEALER's chrome show the jelly because twice a second a small camera at her head takes a 360° snapshot of the world and hands it to their materials.^[A 256×256 cube capture: six square pictures, one per direction.]",
+				{ "h": "Animation" },
+				"The characters move by [[skinning]]: inside each mesh is a skeleton of [[bones]], and every point of the surface follows a blend of up to four of them. Her walk and SEALER's slow zero-g drift are bone animations made in Blender.^[Her rig: 92 joints. SEALER: 113, with 1,589 rigid parts grouped onto 45 of them.]",
+				"The jelly has no skeleton. Its motion is a recorded loop of a soft-body cache, so its 192 frames were stored in [[texture|textures]], images used as data rather than pictures, and a shader plays them back, rebuilding the whole surface on the graphics card each frame.^[An 8-second loop. Frames are blended in between, and the last one runs into the first, so the loop has no seam.]",
+				{ "h": "Post-processing" },
+				"Once the scene is drawn, the finished picture can be treated again as a flat image: [[post-processing]]. The **Mode** setting chooses how.",
+				{ "defs": [
+					[ "PS2", "Renders small (640×448) with jagged edges, then cuts the colours down to 16-bit, 65,536 of them, with an ordered [[dither]] to fake the in-betweens. Adds a glow smear and darkens alternate lines like an [[interlace|interlaced]] TV. Light is worked out only at the corners of triangles and chrome is one painted reflection, as on the 2001 hardware." ],
+					[ "ASCII", "Measures the brightness of each small cell of the picture and swaps it for a character: dark cells get `.` or `:`, bright ones `#` or `@`, and edges get `/ \\ | _` drawn along their direction." ],
+					[ "Modern", "No console tricks: physically based materials, soft shadows, real refraction through her lens, then a film-like curve ([[tone mapping]]) that squeezes bright light into what a screen can show." ]
+				] }
+			]
+		},
+		"origin": {
+			"title": "Where it came from",
+			"lede": "Made in Blender, packed for the web.",
+			"body": [
+				"The characters and the jelly were modelled, rigged and lit in [[Blender]], the free 3D program, and rendered there first: slowly, and accurately. For the browser they were exported as [[glTF]], the `.glb` files, a format meant to be the JPEG of 3D: meshes, materials, skeletons and animation in one compact file.",
+				"What is cheap in a renderer that takes minutes per frame is expensive at 30 frames a second, so each export trades something away:",
+				{ "list": [
+					"Her node-based materials were [[baking|baked]]: Blender painted their result into 4096-pixel images for colour, gloss and surface bumps.",
+					"SEALER's 1,666 parts were welded and simplified until 99 % of every surface sat within a quarter of a millimetre of the original.^[p99 ≤ 0.25 mm, worst point 1.5 mm. The full 4.58-million-triangle SEALER is still one click away: View → SEALER mesh → full.]",
+					"Every frame of the jelly was evaluated in Blender and stored as textures; its shifting patterns are image layers. The default *lite* tier halves frames and texture sizes so it downloads in reasonable time.^[Lite 33.7 MB, full 145 MB (`?jelly=full`).]",
+					"The files were compressed (meshopt): SEALER went from 47 MB to 8.3 MB."
+				] },
+				"Every difference was measured against the Blender renders. Her skin has no subsurface glow here, reflections are softer, and the jelly's arms are less blue than in Blender.^[On her, in the hero shot: a median colour difference of ΔE 3.3, where 1 is barely visible and 10 is obvious.]",
+				"The page downloads about 60 MB once and starts in about two seconds.^[Her 9.2 MB, SEALER 8.3 MB, the jelly about 34 MB, a studio light probe 5.9 MB. Nothing more loads after the first frame.]"
+			]
+		},
+		"play": {
+			"title": "How to play with it",
+			"lede": "Drag it, change it, or write it into the address.",
+			"body": [
+				"On the main page the panel on the right is the control panel. Start with **Mode** (PS2, Modern, ASCII) and **Scene** (space, or the studio where she walks). The folders underneath open more: *Space* for the sky and the jelly, *PS2* with one knob per console effect, *Walk*, *Expression*, *Glasses*, *View* for camera presets and a turntable, *SEALER* for its animation and LED face, *Light* for exposure.",
+				{ "h": "Mouse and keys" },
+				{ "defs": [
+					[ "Drag", "Orbit the camera." ],
+					[ "Scroll / pinch", "Zoom." ],
+					[ "Right-drag", "Slide the view sideways." ],
+					[ "?", "Open or close this explainer. Esc closes it." ]
+				] },
+				{ "h": "In the address" },
+				"Settings can also go after the `?` in the address, joined with `&`. For example `index.html?mode=modern&sky=aurora`.",
+				{ "defs": [
+					[ "mode=modern", "Modern or `mode=ascii` instead of PS2." ],
+					[ "scene=studio", "The studio sweep, where she walks, instead of space." ],
+					[ "sky=aurora", "One of 12 skies: nebula-teal (default), nebula-ember, nebula-mono, galaxy-band, deep-field, aurora, ringed-planet, eclipse, satara-night, eso-milky-way, ps2-painted, flat." ],
+					[ "sky=flat&color=00ff00", "A flat colour, any hex value." ],
+					[ "sealer=float", "SEALER floats; `cycle` runs its six poses, `frozen` holds the first." ],
+					[ "jelly=full", "The jelly's detail level: `lite` (34 MB, default), `full` (145 MB) or `old` (the earlier 24 MB version)." ],
+					[ "mat=silver3", "Swaps her and SEALER to a matte white look with a cool lavender light rig and an ink outline; her face, lens and SEALER's LED keep their own. `&s3post=1` adds its colour grade. `mat=original` is the default." ],
+					[ "t=12", "Freezes every clock at 12 seconds for repeatable stills. `shot` hides the controls." ],
+					[ "explain=1", "Opens this explainer. `explain=justify` sets it justified; a section name such as `explain=editor` opens there." ]
+				] }
+			]
+		},
+		"story": {
+			"title": "The scroll story",
+			"lede": "Your scroll bar is the play head.",
+			"body": [
+				"`story.html` plays the same live scene as a short film you drive by scrolling. Ten [[beat|beats]], each a different camera: an extreme wide, a worm's-eye view up through the tentacles, a god's-eye view, a 200 mm telephoto, a macro on her glasses, a whip round the rim.",
+				"Scrolling doesn't play a video. Your scroll position becomes a number from 0 to 1; that number is a place on a [[timeline]]; and everything (camera, lens, her expression, SEALER's face, the type) is worked out from that one number, every frame.^[So scrolling back and forth is safe: the same position always gives the same picture.] Some beats glide into the next, some cut hard, one whips round the jelly.^[With reduced motion on in your system settings, every change is a cut.]",
+				"The big words are not printed over a video. They are objects in the 3D scene: standing in front of and behind the jelly, wrapped round a cylinder, running down a tentacle like a ribbon. Each letter is drawn from a [[signed distance field]], so it can bend and warp without going blurry, and the jelly's glass passes in front of the words behind it.^[106 glyphs from two system fonts, turned into distance fields as the page loads, in about 85 ms.]",
+				"Being in the scene, the words turn up in reflections too. One heart sits behind the camera and only shows in her lens.",
+				"`?beat=1` to `?beat=10` jumps to a beat; `?mode=modern` and the other settings from section 04 work here too."
+			]
+		},
+		"editor": {
+			"title": "In the editor",
+			"lede": "story.html?edit: the timeline, opened up.",
+			"body": [
+				"The editor is [[Theatre.js]], an animation tool that runs inside the page. It opens over the live story, so every change shows in the real frame. It only works on this computer (localhost); the public site never loads it.",
+				{ "h": "Words Theatre uses" },
+				{ "defs": [
+					[ "Sheet", "The container for one animation, here *Story*. Its objects are listed on the left: Camera, Her, SEALER, Look, and one Layer for each line of text." ],
+					[ "Object, prop", "A thing you can animate, and one of its values: the Camera's lens, roll and position." ],
+					[ "Sequence", "The sheet's timeline. One unit is one beat, so the story is 10 long." ],
+					[ "Playhead", "The vertical line on the timeline: where you are. Dragging it and scrolling the story are the same thing." ],
+					[ "Keyframe", "A value pinned at a moment. Between two keyframes Theatre fills in the values in between." ],
+					[ "Marker", "A labelled tick on the timeline. Each beat starts at one." ],
+					[ "Curve editor", "The graph view: how a value travels from one keyframe to the next: straight, eased, or held then jumped (a hard cut)." ]
+				] },
+				{ "h": "Frame a shot and key it" },
+				{ "steps": [
+					"In the panel at the top, *Beats → go to beat*. The playhead jumps there.",
+					"Tick *Camera → fly*. Drag to look round, W A S D to move, Q and E for down and up, the wheel to dolly.",
+					"Choose what the key is *relative to*: the world, her head, SEALER's LED, her glasses or the bell. The shot then follows that thing as it drifts.",
+					"Press *● set camera key at playhead*. Move the playhead, fly to the next framing, key again. Theatre eases between the two; reshape the ease in the curve editor."
+				] },
+				{ "h": "Add a text layer" },
+				{ "steps": [
+					"*Text layers → new line text*: type the words (they come out in capitals).",
+					"*+ add layer in front of the view*: it appears 8 m ahead of the camera.",
+					"In fly mode a handle moves, turns or scales it. Its warps (wave, twist, tracking, bulge, scramble) are props on its Layer object on the right; right-click one → *Sequence* to keyframe it."
+				] },
+				{ "h": "Save" },
+				"Ctrl+S, or *File → SAVE*, writes the story's three data files and keeps a copy of the previous ones. Ctrl+Z undoes timeline edits. *File → open in story at the playhead* shows the result without the editor.",
+				"The panel at the top does what Theatre can't on its own: adds and removes beats, sets each beat's scroll length and caption, flies the camera, adds text, saves."
+			]
+		}
+	},
+	"glossary": [
+		{ "term": "Baking", "def": "Running an expensive calculation once and saving the result, usually as an image, so it doesn't have to be done live." },
+		{ "term": "Beat", "def": "One shot of the scroll story. There are ten; the counter at the top right shows which one you're in.", "points": { "el": [ "#hud-beat" ] } },
+		{ "term": "Blender", "def": "Free, open-source 3D software. The characters, their rigs and the jelly were made in it." },
+		{ "term": "Bones", "def": "Invisible joints inside a mesh. Animation moves the bones; the surface follows.", "points": { "obj": "her" } },
+		{ "term": "Camera", "def": "The point of view: a position, a direction and a lens (its focal length, in mm).", "points": { "gui": [ "View", "camera" ] } },
+		{ "term": "Curve editor", "def": "Theatre's graph of a value between keyframes: the shape of the ease." },
+		{ "term": "Dither", "def": "A fixed pattern of dots that fakes colours the screen can't show. The PS2 mode uses a 4×4 grid.", "points": { "gui": [ "dither" ] } },
+		{ "term": "Environment map", "def": "A 360° picture that shiny surfaces reflect. Here it's the sky, plus the jelly, snapshotted from her head.", "points": { "gui": [ "sky" ] } },
+		{ "term": "Frame", "def": "One complete picture. This page draws 30 to 100 a second." },
+		{ "term": "glTF", "def": "The standard file format for 3D on the web (`.gltf` / `.glb`): meshes, materials, skeletons and animation in one file." },
+		{ "term": "Interlace", "def": "Old TVs drew the odd and even lines of a picture in turns. PS2 mode darkens alternate lines to match.", "points": { "gui": [ "interlace" ] } },
+		{ "term": "Jelly", "def": "The giant jellyfish: a bell 30 m across, tentacles hanging 168 m, an 8-second loop.", "points": { "obj": "jelly", "gui": [ "jelly glow" ] } },
+		{ "term": "Keyframe", "def": "A value pinned at a moment in time; the computer fills in the moments between keyframes.", "points": { "gui": [ "● set camera key at playhead" ] } },
+		{ "term": "Marker", "def": "A labelled tick on Theatre's timeline. Each beat of the story starts at one.", "points": { "gui": [ "Beats (Theatre markers)" ] } },
+		{ "term": "Material", "def": "How a surface answers light: its colour, gloss, metalness, transparency." },
+		{ "term": "Mesh", "def": "A surface made of triangles plus a material: one drawable thing." },
+		{ "term": "Playhead", "def": "The line on a timeline that marks now. In the story it's your scroll position.", "points": { "el": [ "#bar" ] } },
+		{ "term": "Porcelain Unit", "def": "Her: a porcelain robot doll, 1.85 m tall, 67,258 triangles, with a painted face of five expression layers.", "points": { "obj": "her", "gui": [ "Expression" ] } },
+		{ "term": "Post-processing", "def": "Working on the finished picture as a flat image: PS2's dither and glow, ASCII's characters.", "points": { "gui": [ "Mode" ] } },
+		{ "term": "SEALER R8", "def": "The suited figure with an LED face glowing behind its visor.", "points": { "obj": "sealer", "gui": [ "SEALER" ] } },
+		{ "term": "Shader", "def": "A small program the graphics card runs for every corner of every triangle and every pixel, to decide where things go and what colour they are." },
+		{ "term": "Signed distance field", "def": "An image where each pixel stores how far it is from a letter's edge. Text drawn from it stays sharp when scaled, bent or warped." },
+		{ "term": "Skinning", "def": "Making a mesh follow a skeleton: each point of the surface is pulled by a blend of nearby bones.", "points": { "obj": "her" } },
+		{ "term": "Texture", "def": "An image wrapped on a surface, or an image used as a table of numbers (the jelly's motion)." },
+		{ "term": "Theatre.js", "def": "An open-source animation library and visual editor for the web. The story's timeline is a Theatre sheet." },
+		{ "term": "three.js", "def": "A free JavaScript library that turns a description of a 3D scene (objects, lights, a camera) into drawing commands for the graphics card." },
+		{ "term": "Timeline", "def": "Time laid out from left to right. The story's is measured in beats and driven by your scroll.", "points": { "el": [ "#bar" ] } },
+		{ "term": "Tone mapping", "def": "Squeezing the huge range of real light into the range a screen can show, the way film does.", "points": { "gui": [ "tone mapping" ] } },
+		{ "term": "WebGL", "def": "The browser's built-in way to use the graphics card. This page needs WebGL 2." }
+	],
+	"credits": [
+		"**three.js** 0.187.0, MIT licence, the three.js authors: draws the scene. Its OrbitControls and glTF loader are part of it.",
+		"**meshoptimizer** decoder, MIT licence, Arseny Kapoulkine: unpacks the compressed models.",
+		"**lil-gui** 0.21.0, MIT licence: the control panel.",
+		"**Theatre.js** 0.7.2, Apache-2.0, the Theatre.js authors: the story's timeline (core), and the editor (studio, localhost only).",
+		"Sky *eso-milky-way*: *The Milky Way panorama* (eso0932a), **ESO/S. Brunier**, CC BY 4.0.",
+		"Sky *satara-night*: *Satara Night (No Lamps)* by Greg Zaal, **Poly Haven**, CC0. Studio light probe *studio_small_08*, **Poly Haven**, CC0.",
+		"Every other sky is drawn by code on this page. Type is your system's own fonts; nothing is downloaded for it.",
+		"Porcelain Unit v18, SEALER R8 and the jelly: made in Blender for this project."
+	]
+}

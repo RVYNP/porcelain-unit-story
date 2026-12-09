@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Porcelain Unit × SEALER R8 · type options</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./fonts.css">
+<style>
+	/* every face option in story_scene.json "fonts", set with the story's own copy on the story's green */
+	body { margin: 0; background: #000; color: #e8f0ff; font: 13px/1.4 var(--pu-mono); }
+	header { padding: 24px 28px 8px; }
+	header h1 { margin: 0 0 6px; font: 44px/1 var(--pu-display); letter-spacing: -0.02em; color: #00ff00; text-transform: uppercase; }
+	header p { margin: 0 0 6px; max-width: 70em; color: #c4d0f2; }
+	h2 { margin: 26px 28px 10px; font: 600 14px/1 var(--pu-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #ffd36b; }
+	.grid { display: grid; grid-template-columns: repeat( auto-fill, minmax( 520px, 1fr ) ); gap: 14px; padding: 0 28px 28px; }
+	.card { background: #00ff00; color: #000; padding: 16px 18px 18px; position: relative; overflow: hidden; }
+	.card.current { outline: 4px solid #fff; outline-offset: -4px; }
+	.meta { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 12px; font: 600 12px/1.2 var(--pu-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+	.meta a { color: #000; }
+	.hud { color: #fff; text-transform: uppercase; filter: drop-shadow( 1px 1px 0 rgba( 0, 0, 0, 0.6 ) ); margin: 0 0 12px; }
+	.hud b { display: block; font-weight: normal; font-size: 22px; line-height: 1; letter-spacing: 0.015em; }
+	.hud span { display: block; font-size: 14px; line-height: 1.15; letter-spacing: -0.02em; margin-top: 4px; }
+	.tag { color: #fff; font-size: 20px; letter-spacing: -0.08em; word-spacing: 0.3em; margin: 0 0 12px; text-transform: uppercase; }
+	.line { font-size: 22px; line-height: 1.1; letter-spacing: -0.08em; word-spacing: 0.3em; margin: 0 0 8px; text-transform: uppercase; }
+	.big { font-size: 64px; line-height: 0.9; letter-spacing: -0.09em; word-spacing: 0.25em; text-transform: uppercase; margin: 0 0 6px; }
+	.big.w { color: #fff; }
+	.sys { position: absolute; right: 12px; bottom: 10px; font: 11px/1 var(--pu-mono); color: #003300; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js" } }
+</script>
+</head>
+<body>
+<header>
+	<h1>Type options</h1>
+	<p>Every face in <code>story_scene.json</code> → <code>fonts</code>, self-hosted in <code>vendor/fonts/</code> (SIL Open Font
+	License), so the story looks the same on Windows, macOS and iOS. The outlined card is the one in use. Open the story
+	with any of them: <code>story.html?mono=&lt;id&gt;</code> / <code>?display=&lt;id&gt;</code>. "System" options are the machine's
+	own fonts (rounds 1–4), listed only to compare: they differ per machine.</p>
+</header>
+<h2>Mono — HUD caption, name tag, the in-scene mono lines (ring, pull-out rows, SIGNAL LOST)</h2>
+<div class="grid" id="mono"></div>
+<h2>Display — HUD labels and the big in-scene type</h2>
+<div class="grid" id="display"></div>
+<script type="module">
+import { loadFont, loadSymbols } from './story_fonts.js';
+const json = ( url ) => fetch( url, { cache: 'no-cache' } ).then( ( r ) => r.json() );
+const [ scene, copy ] = await Promise.all( [ json( './story_scene.json' ), json( './story_copy.json' ) ] );
+const cfg = scene.fonts;
+const esc = ( s ) => String( s ).replace( /[&<>"]/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } )[ c ] );
+await loadSymbols( cfg );
+const [ display, mono ] = await Promise.all( [ loadFont( cfg, 'display', cfg.display ), loadFont( cfg, 'mono', cfg.mono ) ] );
+const label = `[04]\u2002200MM\u2002·\u2002${ copy.beats.tele.label }`;
+for ( const [ id, o ] of Object.entries( cfg.options.mono ) ) {
+	const f = await loadFont( cfg, 'mono', id ), w = cfg.options.mono[ id ].scene ?? 400;
+	document.getElementById( 'mono' ).insertAdjacentHTML( 'beforeend', `<section class="card${ id === cfg.mono ? ' current' : '' }" style="font-family:${ esc( f.stack ) }">
+		<div class="meta"><span>${ esc( o.name ) }</span><a href="story.html?mono=${ id }">story.html?mono=${ id }</a></div>
+		<div class="hud"><b style="font-family:${ esc( display.stack ) }">${ esc( label ) }</b><span style="font-weight:${ f.hud }">${ esc( copy.beats.tele.caption ) }</span></div>
+		<div class="tag" style="font-weight:${ w }">${ esc( copy.lines.tagPair ) }</div>
+		<p class="line" style="font-weight:${ w }">${ esc( copy.lines.ring ) }</p>
+		<p class="line" style="font-weight:${ w }">${ esc( copy.lines.field ) }</p>
+		<p class="line" style="font-weight:${ w }">${ esc( copy.lines.signal ) }</p>
+		${ o.system ? '<div class="sys">system font: differs per machine</div>' : '' }</section>` );
+}
+for ( const [ id, o ] of Object.entries( cfg.options.display ) ) {
+	const f = await loadFont( cfg, 'display', id );
+	document.getElementById( 'display' ).insertAdjacentHTML( 'beforeend', `<section class="card${ id === cfg.display ? ' current' : '' }" style="font-family:${ esc( f.stack ) }">
+		<div class="meta" style="font-family:${ esc( mono.stack ) }"><span>${ esc( o.name ) }</span><a href="story.html?display=${ id }">story.html?display=${ id }</a></div>
+		<div class="hud"><b>${ esc( copy.title ) }</b></div>
+		<div class="big">${ esc( copy.lines.porcelain ) }</div>
+		<div class="big w">${ esc( copy.lines.floats ) }</div>
+		<div class="big">${ esc( copy.lines.sealer ) } ${ esc( copy.lines.emoticon ) }</div>
+		${ o.system ? '<div class="sys" style="font-family:' + esc( mono.stack ) + '">system font: differs per machine</div>' : '' }</section>` );
+}
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

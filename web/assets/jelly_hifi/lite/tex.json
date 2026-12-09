@@ -1,0 +1,796 @@
+{
+ "textures": {
+  "bell_A": {
+   "file": "tex_bell_A.bin.gz",
+   "width": 1024,
+   "height": 512,
+   "srgb": true,
+   "channels": [
+    {
+     "ch": "basex",
+     "srgb": true
+    },
+    {
+     "ch": "basey",
+     "srgb": true
+    },
+    {
+     "ch": "basez",
+     "srgb": true
+    },
+    {
+     "ch": "trans",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 205595
+  },
+  "bell_B": {
+   "file": "tex_bell_B.bin.gz",
+   "width": 512,
+   "height": 256,
+   "srgb": true,
+   "channels": [
+    {
+     "ch": "coatTintx",
+     "srgb": true
+    },
+    {
+     "ch": "coatTinty",
+     "srgb": true
+    },
+    {
+     "ch": "coatTintz",
+     "srgb": true
+    },
+    {
+     "ch": "coat",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 2793
+  },
+  "bell_C": {
+   "file": "tex_bell_C.bin.gz",
+   "width": 512,
+   "height": 256,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "dBaseFx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "dBaseFy",
+     "scale": 0.1904296875,
+     "offset": -0.1904296875
+    },
+    {
+     "ch": "dBaseFz",
+     "scale": 0.035157203674316406,
+     "offset": -0.03515625
+    },
+    {
+     "ch": "sss",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 83311
+  },
+  "bell_D": {
+   "file": "tex_bell_D.bin.gz",
+   "width": 512,
+   "height": 256,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "dCoatFx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "dCoatFy",
+     "scale": 0.5732421875,
+     "offset": -0.5732421875
+    },
+    {
+     "ch": "dCoatFz",
+     "scale": 0.1044921875,
+     "offset": -0.1044921875
+    },
+    {
+     "ch": "spec",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 4078
+  },
+  "bell_E": {
+   "file": "tex_bell_E.bin.gz",
+   "width": 1024,
+   "height": 512,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "nrmx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmy",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmz",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "kF",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 368829
+  },
+  "bell_F": {
+   "file": "tex_bell_F.bin.gz",
+   "width": 1024,
+   "height": 512,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "nrmIslx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmIsly",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmIslz",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "kR",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 324875
+  },
+  "bell_G": {
+   "file": "tex_bell_G.bin.gz",
+   "width": 512,
+   "height": 256,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "rough",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "coatRough",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "islSpec",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": null
+    }
+   ],
+   "file_bytes": 47928
+  },
+  "arms_A": {
+   "file": "tex_arms_A.bin.gz",
+   "width": 192,
+   "height": 2048,
+   "srgb": true,
+   "channels": [
+    {
+     "ch": "basex",
+     "srgb": true
+    },
+    {
+     "ch": "basey",
+     "srgb": true
+    },
+    {
+     "ch": "basez",
+     "srgb": true
+    },
+    {
+     "ch": "trans",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 89186
+  },
+  "arms_B": {
+   "file": "tex_arms_B.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": true,
+   "channels": [
+    {
+     "ch": "coatTintx",
+     "srgb": true
+    },
+    {
+     "ch": "coatTinty",
+     "srgb": true
+    },
+    {
+     "ch": "coatTintz",
+     "srgb": true
+    },
+    {
+     "ch": "coat",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 54910
+  },
+  "arms_C": {
+   "file": "tex_arms_C.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "dBaseFx",
+     "scale": 0.06884765625,
+     "offset": -0.06884765625
+    },
+    {
+     "ch": "dBaseFy",
+     "scale": 0.1937255859375,
+     "offset": -0.1937255859375
+    },
+    {
+     "ch": "dBaseFz",
+     "scale": 0.099609375,
+     "offset": -0.099609375
+    },
+    {
+     "ch": "sss",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 145327
+  },
+  "arms_D": {
+   "file": "tex_arms_D.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "dCoatFx",
+     "scale": 0.2071533203125,
+     "offset": -0.2071533203125
+    },
+    {
+     "ch": "dCoatFy",
+     "scale": 0.580780029296875,
+     "offset": -0.580780029296875
+    },
+    {
+     "ch": "dCoatFz",
+     "scale": 0.29840087890625,
+     "offset": -0.29840087890625
+    },
+    {
+     "ch": "spec",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 97604
+  },
+  "arms_E": {
+   "file": "tex_arms_E.bin.gz",
+   "width": 192,
+   "height": 2048,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "nrmx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmy",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmz",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "kF",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 120898
+  },
+  "arms_F": {
+   "file": "tex_arms_F.bin.gz",
+   "width": 192,
+   "height": 2048,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "nrmIslx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmIsly",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmIslz",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "kR",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 567189
+  },
+  "arms_G": {
+   "file": "tex_arms_G.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "rough",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "coatRough",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "islSpec",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": null
+    }
+   ],
+   "file_bytes": 3440
+  },
+  "arms_H": {
+   "file": "tex_arms_H.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "cream",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "creamGlow",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": null
+    },
+    {
+     "ch": null
+    }
+   ],
+   "file_bytes": 32174
+  },
+  "arms_I": {
+   "file": "tex_arms_I.bin.gz",
+   "width": 192,
+   "height": 2048,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "nrmCreamx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmCreamy",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmCreamz",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": null
+    }
+   ],
+   "file_bytes": 348774
+  },
+  "tent_A": {
+   "file": "tex_tent_A.bin.gz",
+   "width": 192,
+   "height": 2048,
+   "srgb": true,
+   "channels": [
+    {
+     "ch": "basex",
+     "srgb": true
+    },
+    {
+     "ch": "basey",
+     "srgb": true
+    },
+    {
+     "ch": "basez",
+     "srgb": true
+    },
+    {
+     "ch": "trans",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 103261
+  },
+  "tent_B": {
+   "file": "tex_tent_B.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": true,
+   "channels": [
+    {
+     "ch": "coatTintx",
+     "srgb": true
+    },
+    {
+     "ch": "coatTinty",
+     "srgb": true
+    },
+    {
+     "ch": "coatTintz",
+     "srgb": true
+    },
+    {
+     "ch": "coat",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 32252
+  },
+  "tent_C": {
+   "file": "tex_tent_C.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "dBaseFx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "dBaseFy",
+     "scale": 0.1220703125,
+     "offset": -0.1220703125
+    },
+    {
+     "ch": "dBaseFz",
+     "scale": 0.022705078125,
+     "offset": -0.022705078125
+    },
+    {
+     "ch": "sss",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 90214
+  },
+  "tent_D": {
+   "file": "tex_tent_D.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "dCoatFx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "dCoatFy",
+     "scale": 0.448486328125,
+     "offset": -0.448486328125
+    },
+    {
+     "ch": "dCoatFz",
+     "scale": 0.1329345703125,
+     "offset": -0.1329345703125
+    },
+    {
+     "ch": "spec",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 55769
+  },
+  "tent_E": {
+   "file": "tex_tent_E.bin.gz",
+   "width": 192,
+   "height": 2048,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "nrmx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmy",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmz",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "kF",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 353056
+  },
+  "tent_F": {
+   "file": "tex_tent_F.bin.gz",
+   "width": 192,
+   "height": 2048,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "nrmIslx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmIsly",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmIslz",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "kR",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 550983
+  },
+  "tent_G": {
+   "file": "tex_tent_G.bin.gz",
+   "width": 96,
+   "height": 1024,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "islSpec",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "skin",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": null
+    },
+    {
+     "ch": null
+    }
+   ],
+   "file_bytes": 6880
+  },
+  "manu_A": {
+   "file": "tex_manu_A.bin.gz",
+   "width": 256,
+   "height": 256,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "nrmx",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmy",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "nrmz",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "sss",
+     "scale": 1.0,
+     "offset": 0.0
+    }
+   ],
+   "file_bytes": 175608
+  },
+  "manu_B": {
+   "file": "tex_manu_B.bin.gz",
+   "width": 256,
+   "height": 256,
+   "srgb": false,
+   "channels": [
+    {
+     "ch": "trans",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": "glow",
+     "scale": 1.0,
+     "offset": 0.0
+    },
+    {
+     "ch": null
+    },
+    {
+     "ch": null
+    }
+   ],
+   "file_bytes": 58691
+  }
+ },
+ "consts": {
+  "bell": {
+   "glowF": [
+    [
+     0.7158203125,
+     0.042327880859375,
+     0.2122802734375
+    ],
+    [
+     0.12921130657196045,
+     0.06438427418470383,
+     0.08623608201742172
+    ]
+   ],
+   "glowR": [
+    [
+     0.120391845703125,
+     0.49530029296875,
+     2.5
+    ],
+    [
+     0.7107725739479065,
+     0.354168564081192,
+     0.47437217831611633
+    ]
+   ],
+   "glow_fit_residual": [
+    0.00010611116886138916,
+    5.072355270385742e-05
+   ],
+   "isl_amount": 1.0
+  },
+  "arms": {
+   "glowF": [
+    0.7158203125,
+    0.042327880859375,
+    0.2122802734375
+   ],
+   "glowR": [
+    0.120391845703125,
+    0.49530029296875,
+    2.5
+   ],
+   "glow_fit_residual": [
+    0.0,
+    0.0
+   ],
+   "isl_amount": 0.60009765625
+  },
+  "tent": {
+   "glowF": [
+    0.7158203125,
+    0.042327880859375,
+    0.2122802734375
+   ],
+   "glowR": [
+    0.120391845703125,
+    0.49530029296875,
+    2.5
+   ],
+   "glow_fit_residual": [
+    0.00021141767501831055,
+    2.384185791015625e-07
+   ],
+   "isl_amount": 0.5
+  }
+ },
+ "patterns": {
+  "skin": {
+   "file": "pat_skin.bin.gz",
+   "layers": 48,
+   "width": 272,
+   "height": 224,
+   "u0": 0.14945054945054945,
+   "u1": 0.832967032967033,
+   "delta": true,
+   "frames_per_layer": 4,
+   "file_bytes": 3680169,
+   "note": "RGB = frame 4L, A = mask of frame 4L + 2",
+   "mid_mask": true
+  },
+  "tent": {
+   "file": "pat_tent.bin.gz",
+   "layers": 24,
+   "width": 240,
+   "height": 460,
+   "delta": true,
+   "frames_per_layer": 8,
+   "file_bytes": 5871011,
+   "atlas": {
+    "rows": 3685,
+    "rows_per_m": 2500.0,
+    "ns": 24,
+    "r": 8,
+    "cols": 240
+   },
+   "note": "RGB = frame 8L, A = mask of frame 8L + 4",
+   "mid_mask": true
+  }
+ },
+ "bytes": {
+  "file": 13474805
+ }
+}

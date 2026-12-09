@@ -1,0 +1,4 @@
+@theatre/core 0.7.2
+@theatre/studio 0.7.2
+@theatre/dataverse 0.7.2
+Apache-2.0, built with esbuild 0.24.0 by tools/vendor_theatre.mjs

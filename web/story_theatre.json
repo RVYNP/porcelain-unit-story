@@ -1,0 +1,344 @@
+{
+	"sheetsById": {
+		"Story": {
+			"staticOverrides": {
+				"byObject": {}
+			},
+			"sequence": {
+				"subUnitsPerUnit": 30,
+				"length": 10,
+				"type": "PositionalSequence",
+				"markers": [
+					{
+						"id": "beat_wide",
+						"position": 0,
+						"label": "wide"
+					},
+					{
+						"id": "beat_worm",
+						"position": 1,
+						"label": "worm"
+					},
+					{
+						"id": "beat_god",
+						"position": 2,
+						"label": "god"
+					},
+					{
+						"id": "beat_tele",
+						"position": 3,
+						"label": "tele"
+					},
+					{
+						"id": "beat_dutch",
+						"position": 4,
+						"label": "dutch"
+					},
+					{
+						"id": "beat_shoulder",
+						"position": 5,
+						"label": "shoulder"
+					},
+					{
+						"id": "beat_macro",
+						"position": 6,
+						"label": "macro"
+					},
+					{
+						"id": "beat_whip",
+						"position": 7,
+						"label": "whip"
+					},
+					{
+						"id": "beat_pull",
+						"position": 8,
+						"label": "pull"
+					},
+					{
+						"id": "beat_end",
+						"position": 9,
+						"label": "end"
+					}
+				],
+				"tracksByObject": {
+					"Camera": {
+						"trackData": {
+							"Camera_0": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"rig\"]",
+								"keyframes": [
+									{
+										"id": "k0",
+										"position": 0,
+										"connectedRight": true,
+										"handles": [
+											0.5,
+											1,
+											0.5,
+											0
+										],
+										"type": "bezier",
+										"value": "scene"
+									}
+								]
+							},
+							"Camera_1": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"anchor\"]",
+								"keyframes": [
+									{
+										"id": "k1",
+										"position": 0,
+										"connectedRight": true,
+										"handles": [
+											0.5,
+											1,
+											0.5,
+											0
+										],
+										"type": "bezier",
+										"value": "world"
+									}
+								]
+							},
+							"Camera_2": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"position\",\"x\"]",
+								"keyframes": []
+							},
+							"Camera_3": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"position\",\"y\"]",
+								"keyframes": []
+							},
+							"Camera_4": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"position\",\"z\"]",
+								"keyframes": []
+							},
+							"Camera_5": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"target\",\"x\"]",
+								"keyframes": []
+							},
+							"Camera_6": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"target\",\"y\"]",
+								"keyframes": []
+							},
+							"Camera_7": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"target\",\"z\"]",
+								"keyframes": []
+							},
+							"Camera_8": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"lens\"]",
+								"keyframes": []
+							},
+							"Camera_9": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Camera:[\"roll\"]",
+								"keyframes": []
+							}
+						},
+						"trackIdByPropPath": {
+							"[\"rig\"]": "Camera_0",
+							"[\"anchor\"]": "Camera_1",
+							"[\"position\",\"x\"]": "Camera_2",
+							"[\"position\",\"y\"]": "Camera_3",
+							"[\"position\",\"z\"]": "Camera_4",
+							"[\"target\",\"x\"]": "Camera_5",
+							"[\"target\",\"y\"]": "Camera_6",
+							"[\"target\",\"z\"]": "Camera_7",
+							"[\"lens\"]": "Camera_8",
+							"[\"roll\"]": "Camera_9"
+						}
+					},
+					"Her": {
+						"trackData": {
+							"Her_0": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Her:[\"override\"]",
+								"keyframes": [
+									{
+										"id": "k2",
+										"position": 0,
+										"connectedRight": true,
+										"handles": [
+											0.5,
+											1,
+											0.5,
+											0
+										],
+										"type": "bezier",
+										"value": false
+									}
+								]
+							},
+							"Her_1": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Her:[\"eyes\"]",
+								"keyframes": []
+							},
+							"Her_2": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Her:[\"mouth\"]",
+								"keyframes": []
+							},
+							"Her_3": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Her:[\"tint\"]",
+								"keyframes": []
+							}
+						},
+						"trackIdByPropPath": {
+							"[\"override\"]": "Her_0",
+							"[\"eyes\"]": "Her_1",
+							"[\"mouth\"]": "Her_2",
+							"[\"tint\"]": "Her_3"
+						}
+					},
+					"SEALER": {
+						"trackData": {
+							"SEALER_0": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "SEALER:[\"override\"]",
+								"keyframes": [
+									{
+										"id": "k3",
+										"position": 0,
+										"connectedRight": true,
+										"handles": [
+											0.5,
+											1,
+											0.5,
+											0
+										],
+										"type": "bezier",
+										"value": false
+									}
+								]
+							},
+							"SEALER_1": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "SEALER:[\"clip\"]",
+								"keyframes": []
+							},
+							"SEALER_2": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "SEALER:[\"speed\"]",
+								"keyframes": []
+							},
+							"SEALER_3": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "SEALER:[\"expression\"]",
+								"keyframes": []
+							},
+							"SEALER_4": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "SEALER:[\"anim\"]",
+								"keyframes": []
+							},
+							"SEALER_5": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "SEALER:[\"emission\"]",
+								"keyframes": []
+							},
+							"SEALER_6": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "SEALER:[\"pulse\"]",
+								"keyframes": []
+							}
+						},
+						"trackIdByPropPath": {
+							"[\"override\"]": "SEALER_0",
+							"[\"clip\"]": "SEALER_1",
+							"[\"speed\"]": "SEALER_2",
+							"[\"expression\"]": "SEALER_3",
+							"[\"anim\"]": "SEALER_4",
+							"[\"emission\"]": "SEALER_5",
+							"[\"pulse\"]": "SEALER_6"
+						}
+					},
+					"Look": {
+						"trackData": {
+							"Look_0": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"override\"]",
+								"keyframes": [
+									{
+										"id": "k4",
+										"position": 0,
+										"connectedRight": true,
+										"handles": [
+											0.5,
+											1,
+											0.5,
+											0
+										],
+										"type": "bezier",
+										"value": false
+									}
+								]
+							},
+							"Look_1": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"mode\"]",
+								"keyframes": []
+							},
+							"Look_2": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"sky\"]",
+								"keyframes": []
+							},
+							"Look_3": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"glow\"]",
+								"keyframes": []
+							},
+							"Look_4": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"glowThreshold\"]",
+								"keyframes": []
+							},
+							"Look_5": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"interlace\"]",
+								"keyframes": []
+							},
+							"Look_6": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"interlaceAmount\"]",
+								"keyframes": []
+							},
+							"Look_7": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"vignette\"]",
+								"keyframes": []
+							},
+							"Look_8": {
+								"type": "BasicKeyframedTrack",
+								"__debugName": "Look:[\"exposure\"]",
+								"keyframes": []
+							}
+						},
+						"trackIdByPropPath": {
+							"[\"override\"]": "Look_0",
+							"[\"mode\"]": "Look_1",
+							"[\"sky\"]": "Look_2",
+							"[\"glow\"]": "Look_3",
+							"[\"glowThreshold\"]": "Look_4",
+							"[\"interlace\"]": "Look_5",
+							"[\"interlaceAmount\"]": "Look_6",
+							"[\"vignette\"]": "Look_7",
+							"[\"exposure\"]": "Look_8"
+						}
+					}
+				}
+			}
+		}
+	},
+	"definitionVersion": "0.4.0",
+	"revisionHistory": []
+}

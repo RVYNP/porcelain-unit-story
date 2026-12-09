@@ -1,0 +1,12 @@
+/* The self-hosted default faces (vendor/fonts/, OFL) for plain CSS: the main page's PS2 panel and status line, the
+   explainer, story.html's loading screen and editor panel. story.html's own type (scene + HUD) loads through
+   story_fonts.js from story_scene.json "fonts", where the other options live. */
+@font-face { font-family: 'IBM Plex Mono'; src: url( 'vendor/fonts/ibm-plex-mono/ibm-plex-mono-latin-400.woff2' ) format( 'woff2' ); font-weight: 400; font-display: block; }
+@font-face { font-family: 'IBM Plex Mono'; src: url( 'vendor/fonts/ibm-plex-mono/ibm-plex-mono-latin-500.woff2' ) format( 'woff2' ); font-weight: 500; font-display: block; }
+@font-face { font-family: 'IBM Plex Mono'; src: url( 'vendor/fonts/ibm-plex-mono/ibm-plex-mono-latin-700.woff2' ) format( 'woff2' ); font-weight: 700; font-display: block; }
+@font-face { font-family: 'Anton'; src: url( 'vendor/fonts/anton/anton-latin-400.woff2' ) format( 'woff2' ); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'PU Symbols'; src: url( 'vendor/fonts/noto-sans-math/noto-sans-math-symbols.woff2' ) format( 'woff2' ); font-weight: 100 900; font-display: block; }
+:root {
+	--pu-mono: 'IBM Plex Mono', 'PU Symbols', ui-monospace, monospace;
+	--pu-display: Anton, 'PU Symbols', Impact, sans-serif;
+}
